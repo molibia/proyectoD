@@ -56,12 +56,44 @@
   "grande": "imagenes/ensayos/grande/sin_fondo/elementos naranjos.webp"
  },
  {
+  "id": "1qiUhldrkKBqQrNT589n5cMFoNH3so0q9",
+  "nombre": "sin_fondo/elipses curva sf.png",
+  "mini": "imagenes/ensayos/mini/sin_fondo/elipses curva sf.webp",
+  "w": 700,
+  "h": 374,
+  "grande": "imagenes/ensayos/grande/sin_fondo/elipses curva sf.webp"
+ },
+ {
+  "id": "1Woy8ni9vXhQGq_ZS0EaWCMMjN-9kKsZe",
+  "nombre": "sin_fondo/elipses sf.png",
+  "mini": "imagenes/ensayos/mini/sin_fondo/elipses sf.webp",
+  "w": 700,
+  "h": 425,
+  "grande": "imagenes/ensayos/grande/sin_fondo/elipses sf.webp"
+ },
+ {
+  "id": "1U6LEro6n27XK7FtjRZY5_O-wzbH2ID_l",
+  "nombre": "sin_fondo/figuras sf .png",
+  "mini": "imagenes/ensayos/mini/sin_fondo/figuras sf .webp",
+  "w": 700,
+  "h": 294,
+  "grande": "imagenes/ensayos/grande/sin_fondo/figuras sf .webp"
+ },
+ {
   "id": "1uTYsf5QWegYNWbf375CRIO2AGfjl8IIC",
   "nombre": "sin_fondo/formas Celestes.png",
   "mini": "imagenes/ensayos/mini/sin_fondo/formas Celestes.webp",
   "w": 700,
   "h": 427,
   "grande": "imagenes/ensayos/grande/sin_fondo/formas Celestes.webp"
+ },
+ {
+  "id": "1NvEd3Vp93vuDsw6X_bLwDb9ol6_PZxli",
+  "nombre": "sin_fondo/matematica sf.png",
+  "mini": "imagenes/ensayos/mini/sin_fondo/matematica sf.webp",
+  "w": 700,
+  "h": 434,
+  "grande": "imagenes/ensayos/grande/sin_fondo/matematica sf.webp"
  },
  {
   "id": "1RJ98Dnq-OQLeoi9ETFKAPqgFQrbGijrs",
@@ -80,52 +112,12 @@
   "grande": "imagenes/ensayos/grande/sin_fondo/piezas colores.webp"
  },
  {
-  "id": "1AxccQbpZmfKFEo2hFFQppdLT9o8O-M7E",
-  "nombre": "sin_fondo/plantilla_electrica.png",
-  "mini": "imagenes/ensayos/mini/sin_fondo/plantilla_electrica.webp",
-  "w": 389,
-  "h": 700,
-  "grande": "imagenes/ensayos/grande/sin_fondo/plantilla_electrica.webp"
- },
- {
-  "id": "1IhO9Im4Ge1ek_HGO4q1pc9RBTJ28aDUY",
-  "nombre": "sin_fondo/plantilla_elipses_grande.png",
-  "mini": "imagenes/ensayos/mini/sin_fondo/plantilla_elipses_grande.webp",
-  "w": 425,
-  "h": 700,
-  "grande": "imagenes/ensayos/grande/sin_fondo/plantilla_elipses_grande.webp"
- },
- {
-  "id": "13mriFhASrDVBByV9muimP6p4KhnVJu51",
-  "nombre": "sin_fondo/plantilla_elipses_poligonos.png",
-  "mini": "imagenes/ensayos/mini/sin_fondo/plantilla_elipses_poligonos.webp",
-  "w": 374,
-  "h": 700,
-  "grande": "imagenes/ensayos/grande/sin_fondo/plantilla_elipses_poligonos.webp"
- },
- {
-  "id": "1wJvMUAp_5Wms04Yzvrl-3_J3TXYSEQcX",
-  "nombre": "sin_fondo/plantilla_figuras_geometricas.png",
-  "mini": "imagenes/ensayos/mini/sin_fondo/plantilla_figuras_geometricas.webp",
-  "w": 294,
-  "h": 700,
-  "grande": "imagenes/ensayos/grande/sin_fondo/plantilla_figuras_geometricas.webp"
- },
- {
-  "id": "18LiULMb2MkLzZtIoW1k_Duq9JPvu5FjA",
-  "nombre": "sin_fondo/plantilla_matematica.png",
-  "mini": "imagenes/ensayos/mini/sin_fondo/plantilla_matematica.webp",
-  "w": 434,
-  "h": 700,
-  "grande": "imagenes/ensayos/grande/sin_fondo/plantilla_matematica.webp"
- },
- {
-  "id": "1chRCTuHPpu48iwIdGQu3gmUIGb7qTut2",
-  "nombre": "sin_fondo/plantilla_simbolos.png",
-  "mini": "imagenes/ensayos/mini/sin_fondo/plantilla_simbolos.webp",
-  "w": 355,
-  "h": 700,
-  "grande": "imagenes/ensayos/grande/sin_fondo/plantilla_simbolos.webp"
+  "id": "1BDELUCTvIG1vH9mdq6Yj7SRRo11szWPK",
+  "nombre": "sin_fondo/plantillaelectrica sf.png",
+  "mini": "imagenes/ensayos/mini/sin_fondo/plantillaelectrica sf.webp",
+  "w": 700,
+  "h": 389,
+  "grande": "imagenes/ensayos/grande/sin_fondo/plantillaelectrica sf.webp"
  },
  {
   "id": "1C6CROe9uTKyJoQbyaw23mXuKgvmL_gvZ",
@@ -142,5 +134,13 @@
   "w": 700,
   "h": 431,
   "grande": "imagenes/ensayos/grande/sin_fondo/SF_flechas celeste.webp"
+ },
+ {
+  "id": "1h2cuFBWiykPnlY7g6456ltV6xjVAsujn",
+  "nombre": "sin_fondo/simbolos sf.png",
+  "mini": "imagenes/ensayos/mini/sin_fondo/simbolos sf.webp",
+  "w": 700,
+  "h": 355,
+  "grande": "imagenes/ensayos/grande/sin_fondo/simbolos sf.webp"
  }
 ]
