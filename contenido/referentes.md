@@ -507,7 +507,7 @@ Facilitado por Cynthia Shuffer
 
 ## Nova methodus: la primera publicación del cálculo diferencial
 
-![Nova methodus: la primera publicación del cálculo diferencial](../imagenes/referentes/leibniz46.png)
+![Nova methodus: la primera publicación del cálculo diferencial](../imagenes/referentes/leibniz46.jpg)
 
 Tab. XII de Nova methodus pro maximis et minimis, Gottfried Wilhelm Leibniz (1684).
 
@@ -515,7 +515,7 @@ Leibniz, G. W. (1684). Nova methodus pro maximis et minimis, itemque tangentibus
 
 ## Golpea a los blancos con la cuña roja
 
-![Golpea a los blancos con la cuña roja](../imagenes/referentes/lissitzky47.png)
+![Golpea a los blancos con la cuña roja](../imagenes/referentes/lissitzky47.jpg)
 
 Klinom krasnym bei belykh (Beat the Whites with the Red Wedge), El Lissitzky (1919–1920).
 
@@ -523,7 +523,7 @@ Lissitzky, E. (1920). *Klinom krasnym bei belykh* [Golpea a los blancos con la c
 
 ## Estructura del átomo de radio
 
-![Estructura del átomo de radio](../imagenes/referentes/kramers48.png)
+![Estructura del átomo de radio](../imagenes/referentes/kramers48.jpeg)
 
 Structure of the Radium Atom, H. A. Kramers y Helge Holst (1923).
 
@@ -531,7 +531,7 @@ Kramers, H. A., & Holst, H. (1923). *The atom and the Bohr theory of its structu
 
 ## Sistema general de comunicación
 
-![Sistema general de comunicación](../imagenes/referentes/shannon49.png)
+![Sistema general de comunicación](../imagenes/referentes/shannon49.jpg)
 
 Schematic diagram of a general communication system (Fig. 1), Claude E. Shannon (1949).
 
@@ -539,7 +539,7 @@ Shannon, C. E., & Weaver, W. (1949). *The mathematical theory of communication* 
 
 ## Bocetos de máquinas de Tinguely
 
-![Bocetos de máquinas de Tinguely](../imagenes/referentes/tinguely50.png)
+![Bocetos de máquinas de Tinguely](../imagenes/referentes/tinguely50.jpg)
 
 Drawing, Jean Tinguely (1968).
 
@@ -547,7 +547,7 @@ Tinguely, J. (1968). *Drawing* [Tinta sobre papel, 54,29 × 79,38 cm]. Carnegie 
 
 ## Aristóteles y Platón en la historia de la crítica de arte
 
-![Aristóteles y Platón en la historia de la crítica de arte](../imagenes/referentes/downey51.png)
+![Aristóteles y Platón en la historia de la crítica de arte](../imagenes/referentes/downey51.jpg)
 
 Aristotle/Plato, Juan Downey (1968).
 
@@ -555,7 +555,7 @@ Downey, J. (1968). *Aristotle/Plato* [Grafito y lápiz graso sobre papel, 57,8 �
 
 ## Los cuerpos del socius
 
-![Los cuerpos del socius](../imagenes/referentes/deleuze52.png)
+![Los cuerpos del socius](../imagenes/referentes/deleuze52.jpg)
 
 Diagrama de Anti-Oedipus: Capitalism and Schizophrenia, Gilles Deleuze y Félix Guattari (1972).
 
@@ -563,7 +563,7 @@ Deleuze, G., & Guattari, F. (1983). *Anti-Oedipus: Capitalism and schizophrenia*
 
 ## Diagrama simple del net art
 
-![Diagrama simple del net art](../imagenes/referentes/mtaa53.png)
+![Diagrama simple del net art](../imagenes/referentes/mtaa53.gif)
 
 Simple Net Art Diagram, MTAA (M.River & T.Whid Art Associates) (1997).
 
@@ -571,7 +571,7 @@ MTAA. (1997). *Simple net art diagram* [Imagen digital]. Rhizome ArtBase. [artba
 
 ## Los diagramas de Amalfitano
 
-![Los diagramas de Amalfitano](../imagenes/referentes/bolano54.png)
+![Los diagramas de Amalfitano](../imagenes/referentes/bolano54.jpg)
 
 Diagrama de «La parte de Amalfitano», en 2666, Roberto Bolaño (2004).
 
@@ -587,7 +587,7 @@ Mogel, L. (2009). *The business of art/Non-profit art practice* [Diagrama]. En A
 
 ## Dislocación: diagrama temático
 
-![Dislocación: diagrama temático](../imagenes/referentes/wildi56.png)
+![Dislocación: diagrama temático](../imagenes/referentes/wildi56.jpg)
 
 Diagrama de la exposición-proyecto de investigación Dislocación, Ingrid Wildi Merino (2010).
 
@@ -643,7 +643,7 @@ SyntherJack. (2018, 20 de agosto). *Synth block diagram guidelines* [Entrada de 
 
 ## Anatomía de un sistema de IA
 
-![Anatomía de un sistema de IA](../imagenes/referentes/crawford63.png)
+![Anatomía de un sistema de IA](../imagenes/referentes/crawford63.jpg)
 
 Anatomy of an AI System, Kate Crawford y Vladan Joler (2018).
 
@@ -651,7 +651,7 @@ Crawford, K., & Joler, V. (2018). *Anatomy of an AI system: The Amazon Echo as a
 
 ## El entramado cripto de la familia Trump
 
-![El entramado cripto de la familia Trump](../imagenes/referentes/white64.png)
+![El entramado cripto de la familia Trump](../imagenes/referentes/white64.jpg)
 
 Trump family crypto projects, Molly White (2025).
 
