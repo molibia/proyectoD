@@ -45,7 +45,7 @@ jobs:
         id: commit
         if: ${{ !cancelled() }}
         run: |
-          git add -A contenido/referentes.md imagenes/referentes contenido/ensayos-imagenes.json imagenes/ensayos
+          git add -A contenido/referentes.md contenido/imagenes-pendientes.md imagenes/referentes contenido/ensayos-imagenes.json imagenes/ensayos
           if git diff --cached --quiet; then
             echo "cambios=no" >> "$GITHUB_OUTPUT"
             exit 0
@@ -70,6 +70,10 @@ jobs:
             echo '```'
             cat referentes.txt 2>/dev/null || echo "(el script falló, revisa su paso)"
             echo '```'
+            # Lista de imágenes sacadas del Doc a las que todavía les falta el original.
+            if [ -f contenido/imagenes-pendientes.md ]; then
+              sed '1s/^# /## /' contenido/imagenes-pendientes.md
+            fi
             echo "## Ensayos (${{ steps.ensayos.outcome }})"
             echo '```'
             cat ensayos.txt 2>/dev/null || echo "(el script falló, revisa su paso)"

@@ -6,6 +6,10 @@ base64), busca las secciones que tienen un nombre de archivo de imagen
 (p. ej. "torrent35.jpg") y agrega al final de referentes.md las que todavía no
 están, guardando su imagen en imagenes/referentes/.
 
+El export del Doc achica las imágenes (~602 px). Si en imagenes/referentes/ ya
+hay un archivo con el mismo nombre (p. ej. el original en alta resolución subido
+a mano), se usa ese archivo y no se sobrescribe con el del Doc.
+
 Las entradas que ya existen en el .md NO se modifican, para no pisar las
 correcciones hechas a mano. Para rehacer una entrada, bórrala del .md (y su
 imagen) y vuelve a correr el script.
@@ -27,11 +31,20 @@ EXPORT_URL = f"https://docs.google.com/document/d/{DOC_ID}/export?format=md"
 RAIZ = Path(__file__).resolve().parent.parent
 MD = RAIZ / "contenido" / "referentes.md"
 IMGS = RAIZ / "imagenes" / "referentes"
+PENDIENTES = RAIZ / "contenido" / "imagenes-pendientes.md"
 
 RE_DEF_IMG = re.compile(r"^\[(image\d+)\]:\s*<data:image/([\w.+-]+);base64,([^>]+)>\s*$")
 EXT = {"jpeg": ".jpg", "png": ".png", "gif": ".gif", "webp": ".webp"}
+RE_ENTRADA = re.compile(r"!\[([^\]]*)\]\(\.\./imagenes/referentes/([^)\s]+)\)")
 RE_REF_IMG = re.compile(r"!\[[^\]]*\]\[(image\d+)\]")
-RE_ARCHIVO = re.compile(r"^\s*([\w-]+\.(?:jpe?g|png|gif|webp))\s*$", re.I)
+# Acepta errores de tipeo: extensiones repetidas ("loran45.png.png") y espacios
+# dentro del nombre ("biblio 39.jpeg").
+RE_ARCHIVO = re.compile(r"^\s*([\w-]+(?:[ \t]+[\w-]+)*)[ \t]*((?:\.(?:jpe?g|png|gif|webp))+)\s*$", re.I)
+
+
+def nombre_archivo(m: re.Match) -> str:
+    """'biblio 39.jpeg.jpeg' -> 'biblio39.jpeg' (sin espacios, última extensión)."""
+    return re.sub(r"\s+", "", m.group(1)) + "." + m.group(2).rsplit(".", 1)[1]
 RE_ESCAPE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!:~<>|&\"'=])")
 RE_LINK = re.compile(r"\[([^\]]*)\]\(([^)\s]+)\)")
 
@@ -45,6 +58,20 @@ def descargar() -> str:
                 "¿Sigue compartido como 'cualquier persona con el enlace'?"
             )
         return r.read().decode("utf-8")
+
+
+def locales(archivo: str):
+    """Imágenes en imagenes/referentes con el mismo nombre que 'archivo' (sin
+    importar la extensión ni mayúsculas)."""
+    stem = Path(archivo).stem.lower()
+    return [
+        p for p in sorted(IMGS.iterdir())
+        if p.stem.lower() == stem and p.suffix.lower() in {".jpg", ".jpeg", ".png", ".gif", ".webp"}
+    ]
+
+
+def local(archivo: str):
+    return next(iter(locales(archivo)), None)
 
 
 def limpiar(texto: str) -> str:
@@ -85,10 +112,12 @@ def secciones(md: str):
         yield actual
 
 
-def main():
-    dry = "--dry-run" in sys.argv
-    doc = descargar()
+def leer_doc(doc: str):
+    """Devuelve las secciones del Doc como (título, archivo, tipo, base64, texto).
 
+    'archivo' es el nombre escrito en el Doc (ya limpio); tipo/base64 son None si
+    la sección no trae imagen.
+    """
     imagenes, lineas = {}, []
     for linea in doc.splitlines():
         m = RE_DEF_IMG.match(linea)
@@ -97,20 +126,85 @@ def main():
         else:
             lineas.append(linea)
 
-    actual = MD.read_text(encoding="utf-8")
-    existentes = {
-        Path(p).stem.lower()
-        for p in re.findall(r"imagenes/referentes/([\w.-]+)", actual)
-    }
-
-    nuevas = []
     for titulo, cuerpo in secciones("\n".join(lineas)):
         texto = "\n".join(cuerpo)
-        archivo = next((m.group(1) for l in cuerpo if (m := RE_ARCHIVO.match(l))), None)
-        ref = RE_REF_IMG.search(texto)
-        if not archivo or Path(archivo).stem.lower() in existentes:
+        archivo = next((nombre_archivo(m) for l in cuerpo if (m := RE_ARCHIVO.match(l))), None)
+        if not archivo:
             continue
-        if not ref or ref.group(1) not in imagenes:
+        ref = RE_REF_IMG.search(texto)
+        tipo, b64 = imagenes.get(ref.group(1), (None, None)) if ref else (None, None)
+        yield titulo, archivo, tipo, b64, texto
+
+
+def revisar(doc: str, dry: bool = False):
+    """Busca en referentes.md las imágenes que siguen siendo la copia achicada del Doc.
+
+    Si junto a una de ellas ya está el original (mismo nombre, otra extensión),
+    cambia el enlace al original y borra la copia. Las que siguen pendientes se
+    listan en contenido/imagenes-pendientes.md. Devuelve [(título, archivo)].
+    """
+    del_doc = {
+        Path(archivo).stem.lower(): base64.b64decode(b64)
+        for _, archivo, _, b64, _ in leer_doc(doc) if b64
+    }
+    md = MD.read_text(encoding="utf-8")
+    pendientes = []
+    for titulo, nombre in RE_ENTRADA.findall(md):
+        ruta = IMGS / nombre
+        copia = del_doc.get(ruta.stem.lower())
+        if copia is None or not ruta.exists() or ruta.read_bytes() != copia:
+            continue  # no viene del Doc: es un original
+        otro = next((p for p in locales(nombre) if p != ruta), None)
+        if otro:
+            print(f"✓ {titulo}: se usa el original {otro.name} en lugar de {ruta.name}")
+            if not dry:
+                md = md.replace(f"imagenes/referentes/{ruta.name})", f"imagenes/referentes/{otro.name})")
+                ruta.unlink()
+        else:
+            pendientes.append((titulo, ruta.name))
+
+    if not dry:
+        MD.write_text(md, encoding="utf-8")
+        texto = [
+            "# Imágenes pendientes",
+            "",
+            "Estas imágenes se sacaron temporalmente del Google Doc, que las achica "
+            "(~602 px de ancho), y por eso se ven borrosas. Sube el original en alta "
+            "resolución a `imagenes/referentes/` con el mismo nombre (la extensión puede "
+            "ser otra) y corre `python3 scripts/revisar_imagenes.py`, o vuelve a correr la action.",
+            "",
+        ]
+        texto += [f"- [ ] **{t}**: `{n}`" for t, n in pendientes] or ["No hay imágenes pendientes."]
+        PENDIENTES.write_text("\n".join(texto) + "\n", encoding="utf-8")
+    return pendientes
+
+
+def avisar(pendientes):
+    if not pendientes:
+        print("No hay imágenes pendientes.")
+        return
+    print(f"{len(pendientes)} imagen(es) sin original (se usa la copia del Doc):")
+    for titulo, nombre in pendientes:
+        print(f"  - {nombre}  ({titulo})")
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            # Aparece como advertencia amarilla en la página de la action.
+            print(f"::warning title=Imagen pendiente::{nombre} ({titulo}) se sacó del Doc; "
+                  f"sube el original a imagenes/referentes/")
+
+
+def main():
+    dry = "--dry-run" in sys.argv
+    doc = descargar()
+
+    actual = MD.read_text(encoding="utf-8")
+    existentes = {Path(n).stem.lower() for _, n in RE_ENTRADA.findall(actual)}
+
+    nuevas = []
+    for titulo, archivo, tipo, b64, texto in leer_doc(doc):
+        if Path(archivo).stem.lower() in existentes:
+            continue
+        original = local(archivo)
+        if not original and not b64:
             print(f"! '{titulo}' ({archivo}) no tiene imagen en el Doc; se omite.")
             continue
 
@@ -120,30 +214,33 @@ def main():
             if (p := limpiar(bloque)):
                 parrafos.append(p)
 
-        # La extensión sale del tipo real de la imagen, no del nombre escrito en el Doc.
-        tipo, b64 = imagenes[ref.group(1)]
-        archivo = Path(archivo).stem + EXT.get(tipo.lower(), Path(archivo).suffix)
+        if original:
+            # Ya hay una imagen con ese nombre en imagenes/referentes (el original
+            # en alta resolución): se usa esa y no la copia achicada del Doc.
+            archivo, b64 = original.name, None
+        else:
+            # La extensión sale del tipo real de la imagen, no del nombre escrito en el Doc.
+            archivo = Path(archivo).stem + EXT.get(tipo.lower(), Path(archivo).suffix)
         nuevas.append((titulo, archivo, b64, parrafos))
         existentes.add(Path(archivo).stem.lower())
 
-    if not nuevas:
-        print("No hay referentes nuevos.")
-        return
-
     bloques = []
     for titulo, archivo, b64, parrafos in nuevas:
-        print(f"+ {titulo} ({archivo})")
+        print(f"+ {titulo} ({archivo}{', imagen local' if b64 is None else ', imagen del Doc'})")
         bloques.append(
             "\n\n".join(
                 [f"## {titulo}", f"![{titulo}](../imagenes/referentes/{archivo})", *parrafos]
             )
         )
-        if not dry:
+        if not dry and b64 is not None:
             (IMGS / archivo).write_bytes(base64.b64decode(b64))
 
-    if not dry:
+    if bloques and not dry:
         MD.write_text(actual.rstrip("\n") + "\n\n" + "\n\n".join(bloques) + "\n", encoding="utf-8")
-    print(f"{len(nuevas)} referente(s) nuevo(s){' (dry run)' if dry else ''}.")
+    print(f"{len(nuevas) or 'No hay'} referente(s) nuevo(s){' (dry run)' if dry else ''}.")
+
+    print()
+    avisar(revisar(doc, dry))
 
 
 if __name__ == "__main__":
