@@ -128,14 +128,6 @@
   "grande": "imagenes/ensayos/grande/sin_fondo/elipses sf.webp"
  },
  {
-  "id": "1U6LEro6n27XK7FtjRZY5_O-wzbH2ID_l",
-  "nombre": "sin_fondo/figuras sf .png",
-  "mini": "imagenes/ensayos/mini/sin_fondo/figuras sf .webp",
-  "w": 700,
-  "h": 294,
-  "grande": "imagenes/ensayos/grande/sin_fondo/figuras sf .webp"
- },
- {
   "id": "1uTYsf5QWegYNWbf375CRIO2AGfjl8IIC",
   "nombre": "sin_fondo/formas Celestes.png",
   "mini": "imagenes/ensayos/mini/sin_fondo/formas Celestes.webp",
@@ -144,12 +136,28 @@
   "grande": "imagenes/ensayos/grande/sin_fondo/formas Celestes.webp"
  },
  {
-  "id": "1NvEd3Vp93vuDsw6X_bLwDb9ol6_PZxli",
-  "nombre": "sin_fondo/matematica sf.png",
-  "mini": "imagenes/ensayos/mini/sin_fondo/matematica sf.webp",
+  "id": "1MkeBPbF5FFz97EniGzWKJJpuJltUIdAy",
+  "nombre": "sin_fondo/formitas1.png",
+  "mini": "imagenes/ensayos/mini/sin_fondo/formitas1.webp",
+  "w": 700,
+  "h": 355,
+  "grande": "imagenes/ensayos/grande/sin_fondo/formitas1.webp"
+ },
+ {
+  "id": "1MnMhY3YeOENOdGEJ5PevgmNE5_q5L_AI",
+  "nombre": "sin_fondo/formitas2.png",
+  "mini": "imagenes/ensayos/mini/sin_fondo/formitas2.webp",
+  "w": 700,
+  "h": 294,
+  "grande": "imagenes/ensayos/grande/sin_fondo/formitas2.webp"
+ },
+ {
+  "id": "1rRKtbURD9FhWPcSRVFPTr4ByxceUzLQe",
+  "nombre": "sin_fondo/formitas3.png",
+  "mini": "imagenes/ensayos/mini/sin_fondo/formitas3.webp",
   "w": 700,
   "h": 434,
-  "grande": "imagenes/ensayos/grande/sin_fondo/matematica sf.webp"
+  "grande": "imagenes/ensayos/grande/sin_fondo/formitas3.webp"
  },
  {
   "id": "1RJ98Dnq-OQLeoi9ETFKAPqgFQrbGijrs",
@@ -190,13 +198,5 @@
   "w": 700,
   "h": 431,
   "grande": "imagenes/ensayos/grande/sin_fondo/SF_flechas celeste.webp"
- },
- {
-  "id": "1h2cuFBWiykPnlY7g6456ltV6xjVAsujn",
-  "nombre": "sin_fondo/simbolos sf.png",
-  "mini": "imagenes/ensayos/mini/sin_fondo/simbolos sf.webp",
-  "w": 700,
-  "h": 355,
-  "grande": "imagenes/ensayos/grande/sin_fondo/simbolos sf.webp"
  }
 ]
