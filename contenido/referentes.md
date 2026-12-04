@@ -496,3 +496,163 @@ Jaredwf. (2004). *Mealymachine_jaredwf.png* [Diagrama]. Wikimedia Commons. [comm
 Diagramas de análisis de la composición de pinturas de Cézanne, Erle Loran (1959)
 
 Loran, E. (1959). Cézanne's composition: Analysis of his form with diagrams and photographs of his motifs (2.ª ed.). University of California Press.
+
+## Biblioteca Cuir
+
+![Biblioteca Cuir](../imagenes/referentes/biblio39.png)
+
+Diagrama Biblioteca Cuir
+
+Facilitado por Cynthia Shuffer
+
+## Nova methodus: la primera publicación del cálculo diferencial
+
+![Nova methodus: la primera publicación del cálculo diferencial](../imagenes/referentes/leibniz46.png)
+
+Tab. XII de Nova methodus pro maximis et minimis, Gottfried Wilhelm Leibniz (1684).
+
+Leibniz, G. W. (1684). Nova methodus pro maximis et minimis, itemque tangentibus, quae nec fractas nec irrationales quantitates moratur, et singulare pro illis calculi genus [Lámina Tab. XII]. *Acta Eruditorum, 3*, 467–473.
+
+## Golpea a los blancos con la cuña roja
+
+![Golpea a los blancos con la cuña roja](../imagenes/referentes/lissitzky47.png)
+
+Klinom krasnym bei belykh (Beat the Whites with the Red Wedge), El Lissitzky (1919–1920).
+
+Lissitzky, E. (1920). *Klinom krasnym bei belykh* [Golpea a los blancos con la cuña roja] [Cartel, litografía en color]. Museum of Fine Arts, Boston. [collections.mfa.org](https://collections.mfa.org/objects/314484)
+
+## Estructura del átomo de radio
+
+![Estructura del átomo de radio](../imagenes/referentes/kramers48.png)
+
+Structure of the Radium Atom, H. A. Kramers y Helge Holst (1923).
+
+Kramers, H. A., & Holst, H. (1923). *The atom and the Bohr theory of its structure: An elementary presentation* (R. B. Lindsay & R. T. Lindsay, Trads.; lámina II). Alfred A. Knopf. [gutenberg.org](https://www.gutenberg.org/ebooks/70708)
+
+## Sistema general de comunicación
+
+![Sistema general de comunicación](../imagenes/referentes/shannon49.png)
+
+Schematic diagram of a general communication system (Fig. 1), Claude E. Shannon (1949).
+
+Shannon, C. E., & Weaver, W. (1949). *The mathematical theory of communication* (p. 34). University of Illinois Press.
+
+## Bocetos de máquinas de Tinguely
+
+![Bocetos de máquinas de Tinguely](../imagenes/referentes/tinguely50.png)
+
+Drawing, Jean Tinguely (1968).
+
+Tinguely, J. (1968). *Drawing* [Tinta sobre papel, 54,29 × 79,38 cm]. Carnegie Museum of Art, Pittsburgh. [collection.carnegieart.org](https://collection.carnegieart.org/objects/c523f593-9983-41ec-a724-1eaf85533727)
+
+## Aristóteles y Platón en la historia de la crítica de arte
+
+![Aristóteles y Platón en la historia de la crítica de arte](../imagenes/referentes/downey51.png)
+
+Aristotle/Plato, Juan Downey (1968).
+
+Downey, J. (1968). *Aristotle/Plato* [Grafito y lápiz graso sobre papel, 57,8 × 72,4 cm]. Il Posto. En V. Gutiérrez Turbay (2020, 16 de julio), Juan Downey. El nudo de la vida. *Artishock Revista*. [artishockrevista.com](https://artishockrevista.com/2020/07/16/juan-downey-el-nudo-de-la-vida/)
+
+## Los cuerpos del socius
+
+![Los cuerpos del socius](../imagenes/referentes/deleuze52.png)
+
+Diagrama de Anti-Oedipus: Capitalism and Schizophrenia, Gilles Deleuze y Félix Guattari (1972).
+
+Deleuze, G., & Guattari, F. (1983). *Anti-Oedipus: Capitalism and schizophrenia* (R. Hurley, M. Seem & H. R. Lane, Trads.). University of Minnesota Press. (Obra original publicada en 1972)
+
+## Diagrama simple del net art
+
+![Diagrama simple del net art](../imagenes/referentes/mtaa53.png)
+
+Simple Net Art Diagram, MTAA (M.River & T.Whid Art Associates) (1997).
+
+MTAA. (1997). *Simple net art diagram* [Imagen digital]. Rhizome ArtBase. [artbase.rhizome.org](https://artbase.rhizome.org/wiki/Q1783)
+
+## Los diagramas de Amalfitano
+
+![Los diagramas de Amalfitano](../imagenes/referentes/bolano54.png)
+
+Diagrama de «La parte de Amalfitano», en 2666, Roberto Bolaño (2004).
+
+Bolaño, R. (2004). *2666*. Anagrama.
+
+## El negocio del arte
+
+![El negocio del arte](../imagenes/referentes/mogel55.png)
+
+The Business of Art/Non-Profit Art Practice, Lize Mogel (2009).
+
+Mogel, L. (2009). *The business of art/Non-profit art practice* [Diagrama]. En A. Jarrar (2022), Artist-run virtual exhibition spaces & cultural democracy: New Art City as a case study [Tesis]. [researchgate.net](https://www.researchgate.net/figure/Lize-Mogel-The-Business-of-Art-Non-Profit-Art-Practice-2009-image-courtesy-of-the_fig6_360421352)
+
+## Dislocación: diagrama temático
+
+![Dislocación: diagrama temático](../imagenes/referentes/wildi56.png)
+
+Diagrama de la exposición-proyecto de investigación Dislocación, Ingrid Wildi Merino (2010).
+
+Wildi Merino, I. (2010). *Dislocación: exposición-proyecto de investigación* [Diagrama manuscrito]. Santiago de Chile. [dislocacion.cl](http://www.dislocacion.cl)
+
+## El objeto cuádruple
+
+![El objeto cuádruple](../imagenes/referentes/harman57.png)
+
+Diagrama del objeto cuádruple, Graham Harman (2011).
+
+Harman, G. (2011). *The quadruple object*. Zero Books.
+
+## Ensamblaje de un pueblo
+
+![Ensamblaje de un pueblo](../imagenes/referentes/njmaker58.png)
+
+'Assemblage' of a Town, njmaker (2012).
+
+njmaker. (2012, 21 de marzo). *De Landa's 'assemblage' theory* [Entrada de blog]. publishenemy. [publishenemy.wordpress.com](https://publishenemy.wordpress.com/2012/03/21/19/)
+
+## La figura de cuerdas «El círculo»
+
+![La figura de cuerdas «El círculo»](../imagenes/referentes/bates59.png)
+
+Figure 1, «The Circle», Tarsh Bates (2013).
+
+Bates, T. (2013). HumanThrush entanglements: Homo sapiens as a multi-species ecology. *PAN: Philosophy Activism Nature, 10*, 36–45.
+
+## Todos los caminos llevan a Filosofía
+
+![Todos los caminos llevan a Filosofía](../imagenes/referentes/pine60.png)
+
+Getting to Philosophy graph of Wikipedia articles, Pine (2015). Gráfico generado con la herramienta xefer.
+
+Pine. (2015, 4 de abril). *Getting to Philosophy graph of Wikipedia articles* [Gráfico]. Wikimedia Commons. [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Getting_to_Philosophy_graph_of_Wikipedia_articles_by_Pine_(cropped).png)
+
+## Realismo agencial
+
+![Realismo agencial](../imagenes/referentes/lewis61.png)
+
+Representation of Barad's Agential Realism, J. Lewis (2016).
+
+Lewis, J. (2016). [Representación del realismo agencial de Barad] [Diagrama]. En S. A. Webb (2021), Why agential realism matters to social work. *British Journal of Social Work, 51*(8), 2964–2981. [doi.org](https://doi.org/10.1093/bjsw/bcaa106)
+
+## Diagrama de bloques del Moog Grandmother
+
+![Diagrama de bloques del Moog Grandmother](../imagenes/referentes/syntherjack62.png)
+
+Moog Grandmother Block diagram, SyntherJack (2018).
+
+SyntherJack. (2018, 20 de agosto). *Synth block diagram guidelines* [Entrada de blog con diagrama de bloques]. SyntherJack.net. [syntherjack.net](https://syntherjack.net/?p=1875)
+
+## Anatomía de un sistema de IA
+
+![Anatomía de un sistema de IA](../imagenes/referentes/crawford63.png)
+
+Anatomy of an AI System, Kate Crawford y Vladan Joler (2018).
+
+Crawford, K., & Joler, V. (2018). *Anatomy of an AI system: The Amazon Echo as an anatomical map of human labor, data and planetary resources* [Mapa-diagrama]. AI Now Institute & Share Lab. [anatomyof.ai](https://anatomyof.ai)
+
+## El entramado cripto de la familia Trump
+
+![El entramado cripto de la familia Trump](../imagenes/referentes/white64.png)
+
+Trump family crypto projects, Molly White (2025).
+
+White, M. (2025, 4 de junio). *Trump family crypto projects* [Diagrama]. Molly White. [mollywhite.net](https://www.mollywhite.net/micro/entry/202506041524)
