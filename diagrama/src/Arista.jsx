@@ -4,6 +4,7 @@ import {
   useInternalNode,
 } from "@xyflow/react";
 import { useState } from "react";
+import { gesto, radio, trazoPlumon } from "./aMano.js";
 
 // Entre 2 y 5 puntos intermedios, desplazados al azar (como fracción del largo
 // de la línea, para que la forma se mantenga si se mueven las burbujas).
@@ -43,19 +44,16 @@ function curva(p1, p2, forma) {
       c,
     ]);
   }
-  const path =
-    "M" + p1.x + "," + p1.y +
-    segs.map(([, c1, c2, c]) => " C" + c1.x + "," + c1.y + " " + c2.x + "," + c2.y + " " + c.x + "," + c.y).join("");
   // Punto medio de la curva: mitad del segmento central.
   const [b, c1, c2, c] = segs[Math.floor(segs.length / 2)];
   const u = segs.length % 2 ? 0.5 : 0;
   const mt = 1 - u;
   const mid = (k) =>
     mt ** 3 * b[k] + 3 * mt ** 2 * u * c1[k] + 3 * mt * u ** 2 * c2[k] + u ** 3 * c[k];
-  return [path, mid("x"), mid("y")];
+  return [segs, mid("x"), mid("y")];
 }
 
-// Punto del borde de la burbuja `nodo` (círculo u óvalo) en dirección a `otro`.
+// Punto del borde de la burbuja `nodo` (óvalo deformado a mano) en dirección a `otro`.
 function borde(nodo, otro) {
   const centro = (n) => ({
     x: n.internals.positionAbsolute.x + n.measured.width / 2,
@@ -67,21 +65,38 @@ function borde(nodo, otro) {
   const ry = nodo.measured.height / 2;
   const dx = b.x - a.x;
   const dy = b.y - a.y;
-  const k = 1 / (Math.hypot(dx / rx, dy / ry) || 1);
-  return { x: a.x + dx * k, y: a.y + dy * k };
+  const th = Math.atan2(dy, dx);
+  const r = radio(nodo.data?.forma, rx, ry, th);
+  return { x: a.x + Math.cos(th) * r, y: a.y + Math.sin(th) * r };
 }
 
-export default function Arista({ id, source, target, markerStart, markerEnd, label }) {
-  const [forma] = useState(formaAleatoria);
+// Línea recta (trazada a mano), para los diagramas con aristas "straight".
+export function AristaRecta(props) {
+  return <Arista {...props} recta />;
+}
+
+export default function Arista({ id, source, target, markerStart, markerEnd, label, recta }) {
+  const [forma] = useState(() => (recta ? [] : formaAleatoria()));
+  const [g] = useState(gesto);
   const s = useInternalNode(source);
   const t = useInternalNode(target);
   if (!s?.measured?.width || !t?.measured?.width) return null;
   const p1 = borde(s, t);
   const p2 = borde(t, s);
-  const [path, lx, ly] = curva(p1, p2, forma);
+  const [segs, lx, ly] = curva(p1, p2, forma);
+  const trazo = trazoPlumon(segs, g);
   return (
     <>
-      <BaseEdge id={id} path={path} markerStart={markerStart} markerEnd={markerEnd} />
+      {/* La línea visible es un trazo relleno de grosor variable; el camino de
+          React Flow queda invisible y solo sostiene las flechas. */}
+      <path className="arista-plumon" d={trazo.cinta} />
+      <BaseEdge
+        id={id}
+        path={trazo.centro}
+        style={{ stroke: "transparent" }}
+        markerStart={markerStart}
+        markerEnd={markerEnd}
+      />
       {label && (
         <EdgeLabelRenderer>
           <div

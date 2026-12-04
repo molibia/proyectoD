@@ -19,10 +19,14 @@
   align-items: center;
   justify-content: center;
   text-align: center;
+  position: relative;
   padding: 1rem;
-  border: 3px solid #d04a38;
+  border: 0;
   border-radius: 50%;
-  background: #f0d6a5;
+  background: none;
+  /* El óvalo lo dibuja un SVG (ver .burbuja-forma); estas variables lo pintan. */
+  --relleno: #f0d6a5;
+  --trazo: #d04a38;
   color: #d04a38;
   font-size: 1.6rem;
   line-height: 1.15;
@@ -30,9 +34,41 @@
   cursor: pointer;
 }
 
+/* Óvalo hecho a mano: relleno cerrado + trazo que se pasa un poco al cerrar. */
+.burbuja-forma {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.burbuja-relleno {
+  fill: var(--relleno);
+}
+
+.burbuja-trazo {
+  fill: var(--trazo);
+  stroke: none;
+}
+
+.burbuja > span {
+  position: relative;
+}
+
+/* Línea de plumón: es un contorno relleno, así el grosor puede variar. */
+.arista-plumon {
+  fill: var(--xy-edge-stroke);
+  stroke: none;
+}
+
+.react-flow__edge-path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .burbuja-ovalo {
   font-family: "Moe Bold", "Moe", sans-serif;
-  border-style: dashed;
   font-size: 3rem;
   line-height: 1.05;
 }
@@ -43,13 +79,13 @@
 
 a.burbuja:hover,
 a.burbuja:focus-visible {
-  background: #d04a38;
+  --relleno: #d04a38;
   color: #f0d6a5;
   outline: none;
 }
 
 .burbuja-centro {
-  background: #d04a38;
+  --relleno: #d04a38;
   color: #f0d6a5;
   font-size: 2.2rem;
   cursor: grab;
@@ -72,7 +108,6 @@ a.burbuja:focus-visible {
 
 #diagrama-marco .burbuja {
   font-family: "Moe Bold", "Moe", sans-serif;
-  border-style: dotted;
   font-size: 2.1rem;
   line-height: 1.05;
 }
@@ -83,7 +118,7 @@ a.burbuja:focus-visible {
 
 button.burbuja:hover,
 button.burbuja:focus-visible {
-  background: #d04a38;
+  --relleno: #d04a38;
   color: #f0d6a5;
   outline: none;
 }

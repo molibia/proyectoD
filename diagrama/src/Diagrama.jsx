@@ -1,5 +1,7 @@
 import { ReactFlow, Handle, Position, useNodesState } from "@xyflow/react";
-import Arista from "./Arista.jsx";
+import { useMemo } from "react";
+import Arista, { AristaRecta } from "./Arista.jsx";
+import { caminosBurbuja, formaBurbuja } from "./aMano.js";
 
 const oculto = { opacity: 0, top: "50%", left: "50%", pointerEvents: "none" };
 
@@ -10,6 +12,7 @@ function Burbuja({ data }) {
     <>
       <Handle type="target" position={Position.Top} style={oculto} />
       <Handle type="source" position={Position.Top} style={oculto} />
+      <Contorno forma={data.forma} w={estilo.width} h={estilo.height} />
       <span>{data.label}</span>
     </>
   );
@@ -32,18 +35,30 @@ function Burbuja({ data }) {
   );
 }
 
+// Óvalo dibujado a mano: relleno cerrado y un trazo que se pasa al cerrar.
+function Contorno({ forma, w, h }) {
+  const { relleno, trazo } = useMemo(() => caminosBurbuja(forma, w, h), [forma, w, h]);
+  return (
+    <svg className="burbuja-forma" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      <path className="burbuja-relleno" d={relleno} />
+      <path className="burbuja-trazo" d={trazo} />
+    </svg>
+  );
+}
+
 // Una burbuja puede ser círculo (`size`) u óvalo (`width` y `height`).
 const ancho = (d) => d.width ?? d.size;
 const alto = (d) => d.height ?? d.size;
 
 const nodeTypes = { burbuja: Burbuja };
-const edgeTypes = { flotante: Arista };
+const edgeTypes = { flotante: Arista, straight: AristaRecta };
 
 // Las posiciones se dan por el centro de cada burbuja.
 export default function Diagrama({ nodes: iniciales, edges }) {
   const [nodes, , onNodesChange] = useNodesState(
     iniciales.map((n) => ({
       ...n,
+      data: { ...n.data, forma: n.data.forma ?? formaBurbuja() },
       position: {
         x: n.position.x - ancho(n.data) / 2,
         y: n.position.y - alto(n.data) / 2,
