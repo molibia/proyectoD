@@ -15,7 +15,7 @@ export function formaBurbuja() {
     })),
     inicio: azar(0, Math.PI * 2), // dónde "apoya el lápiz"
     sobra: azar(0.12, 0.35), // cuánto pasa de largo al cerrar (radianes)
-    deriva: azar(-0.035, 0.035), // el final queda un poco afuera o adentro
+    deriva: azar(-0.025, 0.025), // el final queda un poco afuera o adentro
     presion: presion(), // variación de grosor del trazo
   };
 }
@@ -33,28 +33,28 @@ const ruta = (pts, cerrar) =>
   pts.map((p, i) => (i ? "L" : "M") + p.x.toFixed(1) + "," + p.y.toFixed(1)).join("") +
   (cerrar ? "Z" : "");
 
-// Caminos SVG del óvalo: `relleno` cerrado y `trazo` que se pasa al cerrar.
+// Caminos SVG del óvalo: `trazo` que se pasa un poco al cerrar y `relleno`
+// que sigue exactamente la primera vuelta del trazo (así nunca asoma por fuera
+// del borde ni deja huecos, cosa que se nota en la burbuja rellena del centro).
 export function caminosBurbuja(forma, w, h, grosor = 3.2) {
   const rx = w / 2 - grosor / 2;
   const ry = h / 2 - grosor / 2;
   const cx = w / 2;
   const cy = h / 2;
-  const N = 96;
-  const relleno = [];
-  for (let i = 0; i < N; i++) {
-    const th = (i / N) * Math.PI * 2;
-    const r = radio(forma, rx, ry, th);
-    relleno.push({ x: cx + r * Math.cos(th), y: cy + r * Math.sin(th) });
-  }
-  const total = Math.PI * 2 + forma.sobra;
-  const M = Math.ceil(N * (total / (Math.PI * 2)));
+  const N = 120;
+  const vuelta = Math.PI * 2;
+  const total = vuelta + forma.sobra;
+  const M = Math.ceil(N * (total / vuelta));
   const trazo = [];
   for (let i = 0; i <= M; i++) {
-    const u = i / M;
-    const th = forma.inicio + u * total;
-    const r = radio(forma, rx, ry, th) * (1 + forma.deriva * u);
-    trazo.push({ x: cx + r * Math.cos(th), y: cy + r * Math.sin(th) });
+    const ang = (i / M) * total;
+    // La deriva solo aparece en el último tramo, al cerrar (curva suave 0→1).
+    const v = Math.min(1, Math.max(0, (ang - vuelta * 0.75) / (total - vuelta * 0.75)));
+    const th = forma.inicio + ang;
+    const r = radio(forma, rx, ry, th) * (1 + forma.deriva * v * v * (3 - 2 * v));
+    trazo.push({ x: cx + r * Math.cos(th), y: cy + r * Math.sin(th), ang });
   }
+  const relleno = trazo.filter((p) => p.ang < vuelta);
   return { relleno: ruta(relleno, true), trazo: cinta(trazo, grosor, forma.presion) };
 }
 
