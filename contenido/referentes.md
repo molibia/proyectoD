@@ -432,3 +432,11 @@ Facilitado por la autora.
 Cardiología geométrica, Dr. Francisco Torrent-Guasp
 
 Cosín Aguilar, J. (2005). Francisco Torrent-Guasp (1931-2005). *Revista Española de Cardiología, 58*(6), 759-760. [doi.org](https://doi.org/10.1157/13076427)
+
+## Mai Flores
+
+![Mai Flores](../imagenes/referentes/mai36.png)
+
+Arte contemporáneo vs arte tradicional
+
+Facilitado por la autora
