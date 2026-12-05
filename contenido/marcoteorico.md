@@ -30,12 +30,26 @@ Haraway propone un juego de palabras “sf (science fiction)” como una epistem
 
 ## Imaginación
 
-De la mano de una defensa de la ficción como lugar potencial, Andrea Soto Calderón propone la imaginación material e insiste que ésta configura modos de hacer. Sostiene que su dimensión performativa sería capaz de articular “modos de trazar, desear, afectar y habitar la realidad” (p.55). Como hacer inventivo es capaz de instituir su ser- ahí, no es una mera representación o una imagen.
-
-Para Ursula la imaginación es una herramienta mental. Como tal,
-
-CRG: La imaginación juega un papel fundamental tanto en el contexto en el que ese contacto (escritura: lectura) se produce como en la memoria colectiva y personal que su presencia activa. En ese sentido toda escritura es escritura de la imaginación. Se trata, por supuesto, de una imaginación acuerpada que nace, se complica o desfallece gracias a, o en contra de, los mismos vectores de poder que estructuran nuestras vidas. (29)
+De la mano de una defensa de la ficción como lugar potencial, Andrea Soto Calderón propone la imaginación material e insiste que ésta configura modos de hacer. Sostiene que su dimensión performativa sería capaz de articular “modos de trazar, desear, afectar y habitar la realidad” (p.55). Imaginar es un verbo de acción y como hacer inventivo es capaz de instituir su ser- ahí, no es una mera representación o una imagen de algo. Para Ursula la imaginación es una herramienta mental. Como tal, la presenta como este impulso contra cartesiano en donde, a pesar de vivir en el universo psíquico, al ser una herramienta pertenece también al mundo de la acción. Es una capacidad que se alimenta, se cuida y entrena. No es servil al capitalismo y opera como un engranaje clave en la potencia de la acción. Cristina Rivera Garza, insistirá también en su potencia material, específicamente en la escritura, para decir que toda escritura es una escritura de la imaginación. “Se trata, por supuesto, de una imaginación acuerpada que nace, se complica o desfallece gracias a, o en contra de, los mismos vectores de poder que estructuran nuestras vidas” (p. 29),.
 
 ## Reclamo
 
+Ariella Azoulay investiga, ensaya y practica investiga en torno al archivo y la necesidad de hacernos presentes en él no solo como investigadorxs, sino también como generadorxs de este, menciona la idea de reclamar (claim) la práctica del archivo. Un reclamo que es entendido más que como un simple berrinche o queja, como un llamado a revolucionar lo que entendemos por los documentos, el archivo y su práctica. El reclamo se concibe como una manera de reconfigurar el mundo. La intención no es sólo entender el archivo a partir de este reclamo, sino también sumar este proyecto como uno más de esas pequeñas iniciativas. Proponer gestos anarchivistas de reordenación y ampliación de construcción de archivo, específicamente orientado a las prácticas artísticas y sus modos de hacer.
+
+El archivo como un espacio de agencia hacia el futuro, como decía Derrida. Intervención, imaginación y transmisión (p. 17) son mencionadas por Ariella Azoulay como las prácticas mediante las cuales lxs investigadorxs -y artistas me atrevo a agregar- ejercitamos el derecho a archivar, a compartir el archivo y usarlo para poder también reconfigurarlo.
+
+Un reclamo, como mencionábamos anteriormente, que no es solo un berrinche sino una insistencia, un llamado y una parte del contagio de la fiebre de archivo. La autora dice en un momento respecto a esto:
+
+Contener la rabia, sofoco, náusea, ira, frustración, miedo, horror y desesperación no menos que la esperanza y la pasión reportada por aquellxs infectadxs por la fiebre de archivo, son testigos del hecho de que los documentos de archivo no son simplemente una colección de palabras (cartas) muertas. No son ítems de un pasado completo, sino más bien activos elementos de un presente. Deben ser manejados con cuidado precisamente porque son medios mediante los cuales la destrucción continúe siendo forjada -tal como puede habilitar cierta restitución de aquello que continúa existiendo como presente, en el presente (Azoulay, p. 9).
+
 ## Acción micropolítica
+
+A partir de la relación con otrxs activar subjetividades e intervenir en la cartografía del presente donde se disputan las fuerzas. Suely Rolnik en sus sugerencias para descolonizar el inconsciente recomienda “practicar el pensamiento en su plena función: indisociablemente ética, estética, política, crítica y clínica. Es decir, re-imaginar el mundo en cada gesto, palabra, relación con el otro (humano y no humano), modo de existir - siempre que la vida así lo exija- (p. 177).
+
+EN MODO DVD:
+
+## Genealogía crítica
+
+"It matters what matters we use to think other matters with; it matters what stories we tell to tell other stories with; it matters what knots knot knots, what thoughts think thoughts, what descriptions describe descriptions, what ties tie ties. It matters what stories make worlds, what worlds make stories." (Haraway, p. 12)
+
+Lejos de trazar un línea recta hacia un único origen, la genealogía como método crítico planteado por Andrea Soto Calderón, busca caminos de desvíos, minucias, pormenores guardadas en los discursos de las imágenes, como un método tanto estético como filosófico. Si bien aquí no hablaremos exclusivamente de imágenes, pensar la genealogía crítica como método es un apoyo clave -tal como la cita de Haraway- para enmarcar todos tipo de acciones y operaciones de este proyecto.
