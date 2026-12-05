@@ -1,16 +1,15 @@
 <!--
-Bibliografía extraída del documento de Google "Bibliografía":
-https://docs.google.com/document/d/1iDFK6nEqSwWfAkiNdTjtv773M4I6h9zzIaPjfeO4JOY/edit?tab=t.0
+Este archivo se genera solo desde el documento de Google "Bibliografía":
+https://docs.google.com/document/d/1iDFK6nEqSwWfAkiNdTjtv773M4I6h9zzIaPjfeO4JOY/edit
 
-Última extracción: 10 de noviembre de 2026.
-Para actualizar: edita el documento y vuelve a copiar aquí las entradas
-(o pídele a Claude que la extraiga de nuevo desde este enlace).
-Formato: una entrada por párrafo, en orden alfabético; títulos en *cursiva*.
+NO lo edites a mano: se reescribe entero cada vez que se corre la action
+"Actualizar contenido desde Google" (scripts/sync_biblio.py).
+Las correcciones se hacen en el Doc. Una entrada por párrafo.
 -->
 
 # Bibliografía
 
-Af Klint, H. (1972). *Sin título*. [Dibujo]. <https://www.sophiainstitute.us/blog/spiritual-sparks-helped-inspire-the-radical-and-visionary-art-of-hilma-af-klint>
+Af Klint, H. (1972). *Sin título.* [Dibujo]. <https://www.sophiainstitute.us/blog/spiritual-sparks-helped-inspire-the-radical-and-visionary-art-of-hilma-af-klint>
 
 Ahmed, S. (2019). *Fenomenología queer: Orientaciones, objetos, otros*. Edicions Bellaterra.
 
@@ -18,15 +17,15 @@ Azoulay, A. (2017). Archive. Nueva York, Political Concepts.
 
 Bahr, A. (1936). *Cubism and Abstract Art* [Litografía]. Obtenido desde: <https://juantxocruz.com/graphics-diagrama-del-arte-abstracto/>
 
-Braidotti, R. (2006). *Transposiciones*. Editor digital: Titivillus.
+Braidotti, R. (2006). *Transposiciones.* Editor digital: Titivillus.
 
 Castillo, Alejandra (2011): *Nudos Feministas: Política, filosofía, democracia*. Santiago: Editorial Palinodia.
 
-Contreras, M.J. (2013). La práctica como investigación: nuevas metodologías para la academia latinoamericana. *Poiesis*, (n. 21-22), p. 71-86.
+Contreras, M.J. (2013). La práctica como investigación: nuevas metodologías para la academia latinoamericana. *Poiesis,* (n. 21-22), p. 71-86.
 
-Deleuze, G. (1996). *Crítica y Clínica*. Editorial Anagrama.
+Deleuze, G. (1996). *Crítica y Clínica.* Editorial Anagrama.
 
-Deleuze, G. (2007). *Pintura. El concepto de diagrama*. Editorial Cactus.
+Deleuze, G. (2007). *Pintura. El concepto de diagrama.* Editorial Cactus.
 
 Didi-Huberman, G. (2010). *Atlas: ¿cómo llevar el mundo a cuestas?* Museo Nacional Centro de Arte Reina Sofía.
 
@@ -34,11 +33,13 @@ Didi-Huberman, G. (2013). *Cuando las imágenes tocan lo real*. Círculo de Bell
 
 Didi-Huberman, G. (Curador). (2018). *Sublevaciones* [Catálogo de exposición]. MUAC, UNAM / Editorial RM.
 
-Drucker, J. (2013). *Diagrammatic Writing*. Ubu Editions.
+Drucker, J. (2013). *Diagrammatic Writing.* Ubu Editions.
 
 Drucker, J. (2014). Graphesis: Visual Forms of Knowledge Production. Cambridge, Harvard UniversityPress.
 
 Duarte, P. (Ed.). (2024). *Un gesto del tiempo: Construcciones sobre la escritura a partir de un texto de Kathryn Yusoff*. Gris Tormenta.
+
+Eisenman, P. (1999). Diagram: An original scene of writing. En Diagram diaries (pp. 26–35). Universe Publishing.
 
 flores, v. (2021). *Romper el corazón del mundo: Modos fugitivos de hacer teoría* [Prólogo de Marie Bardet]. Continta Me Tienes.
 
@@ -48,11 +49,13 @@ Gama Barbosa, L. E. (2021). El método hermenéutico de Hans-Georg Gadamer. *Esc
 
 Haraway, D. (1995). Ciencia, cyborgs y mujeres: La invención de la naturaleza. Madrid, Ediciones Cátedra.
 
-Haraway, D. (2004). *Testigo Modest@_Segundo Milenio. Hombre_Hembra_Conoce_Oncoratón*. Editorial UOC.
+Haraway, D. (2004). *Testigo Modest@_Segundo Milenio. Hombre_Hembra_Conoce_Oncoratón.* Editorial UOC.
 
-Haraway, D. J. (2011). *SF: Speculative fabulation and string figures* [Folio]. Hatje Cantz Verlag.
+Haraway, D. J. (2011). SF: Speculative fabulation and string figures [Folio]. Hatje Cantz Verlag.
 
-Haraway, D. (2011, 7 de julio). *SF: Science Fiction, Speculative Fabulation, String Figures, So Far* [Comentarios de aceptación del Premio Pilgrim]. Science Fiction Research Association (SFRA).
+Haraway, D. (2011, 7 de julio). SF: Science Fiction, Speculative Fabulation, String Figures, So Far [Comentarios de aceptación del Premio Pilgrim]. Science Fiction Research Association (SFRA).
+
+Haraway, D. J. (2016). Staying with the trouble: Making kin in the Chthulucene. Duke University Press.
 
 Haudricourt, A., & Bardet, M. (2019). El cultivo de los gestos: Entre plantas, animales y humanos / Hacer mundos con gestos. Editorial Cactus.
 
@@ -74,7 +77,7 @@ Lima, M. (2017). *The book of circles: Visualizing spheres of knowledge*. Prince
 
 Maciunas, G. (1973). Diagram of Historical Development of Fluxus and Other 4 Dimensional, Aural, Optic, Olfactory, Epithelial and Tactile Art Forms (Incomplete) [Litografía offset]. The Museum of Modern Art, New York, NY, United States. <https://www.moma.org/collection/works/130505>
 
-Marquerie, A. (17 de diciembre, 2025). Embarrar el poema: una lectura SF de la poesía concreta. *Exit media*. <https://exitmedia.net/brotes-verdes/una-lectura-sf-de-la-poesia-concreta/>
+Marquerie, A. (17 de diciembre, 2025). Embarrar el poema: una lectura SF de la poesía concreta. *Exit media.* <https://exitmedia.net/brotes-verdes/una-lectura-sf-de-la-poesia-concreta/>
 
 Naval, A. [Círculo de Bellas Artes]. (2024, febrero 26). *Aby Warburg: palabras-fundamentales, palabras-escondidas* [Video]. YouTube. <https://www.youtube.com/watch?v=CYODF8cpJrc>
 
