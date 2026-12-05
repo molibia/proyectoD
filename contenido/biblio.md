@@ -13,6 +13,8 @@ Af Klint, H. (1972). *Sin título.* [Dibujo]. <https://www.sophiainstitute.us/bl
 
 Ahmed, S. (2019). *Fenomenología queer: Orientaciones, objetos, otros*. Edicions Bellaterra.
 
+Anzaldúa, G. (2021, 20 de septiembre). Gestos del cuerpo, escribiendo para idear (V. Benialgo & V. Kierbel, Trads.). Revista Anfibia. <https://www.revistaanfibia.com/escribir-para-lidiar-con-la-bestia-sombra/>
+
 Azoulay, A. (2017). Archive. Nueva York, Political Concepts.
 
 Bahr, A. (1936). *Cubism and Abstract Art* [Litografía]. Obtenido desde: <https://juantxocruz.com/graphics-diagrama-del-arte-abstracto/>
@@ -94,6 +96,8 @@ Rolnik, S. (2019). *Esferas de la insurrección: Apuntes para descolonizar el in
 Rose, G. (2023). *Visual methodologies: An introduction to researching with visual materials* (5.ª ed.). SAGE Publications.
 
 Settis, S. (2010). *Warburg continuatus: descripción de una biblioteca*. Ediciones de La Central.
+
+Soto Calderón, A. (2022). Imaginación material. Ediciones Metales Pesados.
 
 Soto Calderón, A. (2026). *Imágenes que resisten: La genealogía como método crítico*. Ediciones Metales Pesados.
 
