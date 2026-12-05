@@ -13,9 +13,9 @@ Af Klint, H. (1972). *Sin título.* [Dibujo]. <https://www.sophiainstitute.us/bl
 
 Ahmed, S. (2019). *Fenomenología queer: Orientaciones, objetos, otros*. Edicions Bellaterra.
 
-Anzaldúa, G. (2021, 20 de septiembre). Gestos del cuerpo, escribiendo para idear (V. Benialgo & V. Kierbel, Trads.). Revista Anfibia. <https://www.revistaanfibia.com/escribir-para-lidiar-con-la-bestia-sombra/>
+Anzaldúa, G. (2021, 20 de septiembre). *Gestos del cuerpo, escribiendo para idear* (V. Benialgo & V. Kierbel, Trads.). Revista Anfibia. <https://www.revistaanfibia.com/escribir-para-lidiar-con-la-bestia-sombra/>
 
-Azoulay, A. (2017). Archive. Nueva York, Political Concepts.
+Azoulay, A. (2017). *Archive*. Nueva York, Political Concepts.
 
 Bahr, A. (1936). *Cubism and Abstract Art* [Litografía]. Obtenido desde: <https://juantxocruz.com/graphics-diagrama-del-arte-abstracto/>
 
@@ -37,11 +37,11 @@ Didi-Huberman, G. (Curador). (2018). *Sublevaciones* [Catálogo de exposición].
 
 Drucker, J. (2013). *Diagrammatic Writing.* Ubu Editions.
 
-Drucker, J. (2014). Graphesis: Visual Forms of Knowledge Production. Cambridge, Harvard UniversityPress.
+Drucker, J. (2014). *Graphesis: Visual Forms of Knowledge Production*. Cambridge, Harvard UniversityPress.
 
 Duarte, P. (Ed.). (2024). *Un gesto del tiempo: Construcciones sobre la escritura a partir de un texto de Kathryn Yusoff*. Gris Tormenta.
 
-Eisenman, P. (1999). Diagram: An original scene of writing. En Diagram diaries (pp. 26–35). Universe Publishing.
+Eisenman, P. (1999). Diagram: An original scene of writing. En *Diagram diaries* (pp. 26–35). Universe Publishing.
 
 flores, v. (2021). *Romper el corazón del mundo: Modos fugitivos de hacer teoría* [Prólogo de Marie Bardet]. Continta Me Tienes.
 
@@ -49,7 +49,7 @@ Fundación Juan March. (2014). *Una genealogía del arte: Pintura, escultura y d
 
 Gama Barbosa, L. E. (2021). El método hermenéutico de Hans-Georg Gadamer. *Escritos*, 29(62), 17-32.
 
-Haraway, D. (1995). Ciencia, cyborgs y mujeres: La invención de la naturaleza. Madrid, Ediciones Cátedra.
+Haraway, D. (1995). *Ciencia, cyborgs y mujeres: La invención de la naturaleza.* Madrid, Ediciones Cátedra.
 
 Haraway, D. (2004). *Testigo Modest@_Segundo Milenio. Hombre_Hembra_Conoce_Oncoratón.* Editorial UOC.
 
@@ -57,9 +57,9 @@ Haraway, D. J. (2011). SF: Speculative fabulation and string figures [Folio]. Ha
 
 Haraway, D. (2011, 7 de julio). SF: Science Fiction, Speculative Fabulation, String Figures, So Far [Comentarios de aceptación del Premio Pilgrim]. Science Fiction Research Association (SFRA).
 
-Haraway, D. J. (2016). Staying with the trouble: Making kin in the Chthulucene. Duke University Press.
+Haraway, D. J. (2016). *Staying with the trouble: Making kin in the Chthulucene*. Duke University Press.
 
-Haudricourt, A., & Bardet, M. (2019). El cultivo de los gestos: Entre plantas, animales y humanos / Hacer mundos con gestos. Editorial Cactus.
+Haudricourt, A., & Bardet, M. (2019). *El cultivo de los gestos: Entre plantas, animales y humanos / Hacer mundos con gestos.* Editorial Cactus.
 
 Higgins, D. (1966). Intermedia. *Something Else Newsletter*.
 
@@ -67,19 +67,19 @@ Higgins, D. (2018). *Intermedia, Fluxus and the Something Else press: Selected w
 
 Hirschhorn, T. (s.f.). Maps & Schemas. <https://www.thomashirschhorn.com/maps-schemas/>
 
-Kirkwood, J. (1987). Tejiendo Rebeldías. CEM. La Morada.
+Kirkwood, J. (1987). *Tejiendo Rebeldías*. CEM. La Morada.
 
 Latour, B. (2005). *Tercera fuente de incertidumbre: los objetos también tienen capacidad de agencia. Reensamblar lo social. Una introducción a la teoría del actor-red.* Ediciones Manantial.
 
-Le Guin, U. (2017). Contar es escuchar. Círculo de tiza.
+Le Guin, U. (2017). *Contar es escuchar*. Círculo de tiza.
 
-Le Guin, U. (2022). Teoría de la bolsa de la ficción. Buenos Aires, Rara Avis.
+Le Guin, U. (2022). *Teoría de la bolsa de la ficción.* Buenos Aires, Rara Avis.
 
 Lima, M. (2017). *The book of circles: Visualizing spheres of knowledge*. Princeton Architectural Press.
 
 Maciunas, G. (1973). Diagram of Historical Development of Fluxus and Other 4 Dimensional, Aural, Optic, Olfactory, Epithelial and Tactile Art Forms (Incomplete) [Litografía offset]. The Museum of Modern Art, New York, NY, United States. <https://www.moma.org/collection/works/130505>
 
-Marquerie, A. (17 de diciembre, 2025). Embarrar el poema: una lectura SF de la poesía concreta. *Exit media.* <https://exitmedia.net/brotes-verdes/una-lectura-sf-de-la-poesia-concreta/>
+Marquerie, A. (17 de diciembre, 2025). *Embarrar el poema: una lectura SF de la poesía concreta. Exit media.* <https://exitmedia.net/brotes-verdes/una-lectura-sf-de-la-poesia-concreta/>
 
 Naval, A. [Círculo de Bellas Artes]. (2024, febrero 26). *Aby Warburg: palabras-fundamentales, palabras-escondidas* [Video]. YouTube. <https://www.youtube.com/watch?v=CYODF8cpJrc>
 
@@ -97,7 +97,7 @@ Rose, G. (2023). *Visual methodologies: An introduction to researching with visu
 
 Settis, S. (2010). *Warburg continuatus: descripción de una biblioteca*. Ediciones de La Central.
 
-Soto Calderón, A. (2022). Imaginación material. Ediciones Metales Pesados.
+Soto Calderón, A. (2022). *Imaginación material.* Ediciones Metales Pesados.
 
 Soto Calderón, A. (2026). *Imágenes que resisten: La genealogía como método crítico*. Ediciones Metales Pesados.
 
