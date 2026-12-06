@@ -8,28 +8,52 @@
   "grande": "imagenes/ensayos/grande/diagrama jose.webp"
  },
  {
+  "id": "1fsO5hZ4MpbikP420XpqddmvpccY08rQF",
+  "nombre": "diagrama-ensamblajes II.png",
+  "mini": "imagenes/ensayos/mini/diagrama-ensamblajes II.webp",
+  "w": 700,
+  "h": 508,
+  "grande": "imagenes/ensayos/grande/diagrama-ensamblajes II.webp"
+ },
+ {
+  "id": "1omkAhsCobnn98-t_VpzCcUxUZcJOr13L",
+  "nombre": "diagrama-ensamblajes.png",
+  "mini": "imagenes/ensayos/mini/diagrama-ensamblajes.webp",
+  "w": 700,
+  "h": 623,
+  "grande": "imagenes/ensayos/grande/diagrama-ensamblajes.webp"
+ },
+ {
+  "id": "1ia8OuOANIYtb6sLMdZba6cVWnboUAckp",
+  "nombre": "diagrama-metafora.png",
+  "mini": "imagenes/ensayos/mini/diagrama-metafora.webp",
+  "w": 541,
+  "h": 700,
+  "grande": "imagenes/ensayos/grande/diagrama-metafora.webp"
+ },
+ {
+  "id": "1NdypBzS3eB0K-4CAQt4jSNm2QyWoo0og",
+  "nombre": "diagrama-modo subjuntivo.png",
+  "mini": "imagenes/ensayos/mini/diagrama-modo subjuntivo.webp",
+  "w": 658,
+  "h": 700,
+  "grande": "imagenes/ensayos/grande/diagrama-modo subjuntivo.webp"
+ },
+ {
+  "id": "1aJVZZKw4R2qUwM4Kk1GqHan0ragb_HxD",
+  "nombre": "diagrama-naranjasycometas.png",
+  "mini": "imagenes/ensayos/mini/diagrama-naranjasycometas.webp",
+  "w": 580,
+  "h": 700,
+  "grande": "imagenes/ensayos/grande/diagrama-naranjasycometas.webp"
+ },
+ {
   "id": "1jweQpZtsAAPPccP_ttPQpKllZHD1Hdvk",
   "nombre": "diagrama_manuscrito_fiel_circular_v4.png",
   "mini": "imagenes/ensayos/mini/diagrama_manuscrito_fiel_circular_v4.webp",
   "w": 700,
   "h": 676,
   "grande": "imagenes/ensayos/grande/diagrama_manuscrito_fiel_circular_v4.webp"
- },
- {
-  "id": "1fsO5hZ4MpbikP420XpqddmvpccY08rQF",
-  "nombre": "ensamblajes II.png",
-  "mini": "imagenes/ensayos/mini/ensamblajes II.webp",
-  "w": 700,
-  "h": 508,
-  "grande": "imagenes/ensayos/grande/ensamblajes II.webp"
- },
- {
-  "id": "1omkAhsCobnn98-t_VpzCcUxUZcJOr13L",
-  "nombre": "ensamblajes.png",
-  "mini": "imagenes/ensayos/mini/ensamblajes.webp",
-  "w": 700,
-  "h": 623,
-  "grande": "imagenes/ensayos/grande/ensamblajes.webp"
  },
  {
   "id": "1wqH3MV-vQwycbX2QQJURouJT6_5ge8e4",
@@ -54,30 +78,6 @@
   "w": 700,
   "h": 394,
   "grande": "imagenes/ensayos/grande/mesa2.webp"
- },
- {
-  "id": "1ia8OuOANIYtb6sLMdZba6cVWnboUAckp",
-  "nombre": "metafora.png",
-  "mini": "imagenes/ensayos/mini/metafora.webp",
-  "w": 541,
-  "h": 700,
-  "grande": "imagenes/ensayos/grande/metafora.webp"
- },
- {
-  "id": "1NdypBzS3eB0K-4CAQt4jSNm2QyWoo0og",
-  "nombre": "modo subjuntivo.png",
-  "mini": "imagenes/ensayos/mini/modo subjuntivo.webp",
-  "w": 658,
-  "h": 700,
-  "grande": "imagenes/ensayos/grande/modo subjuntivo.webp"
- },
- {
-  "id": "1aJVZZKw4R2qUwM4Kk1GqHan0ragb_HxD",
-  "nombre": "naranjasycometas.png",
-  "mini": "imagenes/ensayos/mini/naranjasycometas.webp",
-  "w": 580,
-  "h": 700,
-  "grande": "imagenes/ensayos/grande/naranjasycometas.webp"
  },
  {
   "id": "1HzHcFxBLriXzVkbDHFc8VwQiRrlI_tf_",
