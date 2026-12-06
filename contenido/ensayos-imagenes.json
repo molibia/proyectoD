@@ -1,13 +1,5 @@
 [
  {
-  "id": "1RZHMmvYTec9Ea699J-LXyZHKzjbTNNDz",
-  "nombre": "diagrama jose.png",
-  "mini": "imagenes/ensayos/mini/diagrama jose.webp",
-  "w": 525,
-  "h": 700,
-  "grande": "imagenes/ensayos/grande/diagrama jose.webp"
- },
- {
   "id": "1fsO5hZ4MpbikP420XpqddmvpccY08rQF",
   "nombre": "diagrama-ensamblajes II.png",
   "mini": "imagenes/ensayos/mini/diagrama-ensamblajes II.webp",
@@ -22,6 +14,22 @@
   "w": 700,
   "h": 623,
   "grande": "imagenes/ensayos/grande/diagrama-ensamblajes.webp"
+ },
+ {
+  "id": "1RZHMmvYTec9Ea699J-LXyZHKzjbTNNDz",
+  "nombre": "diagrama-jose.png",
+  "mini": "imagenes/ensayos/mini/diagrama-jose.webp",
+  "w": 525,
+  "h": 700,
+  "grande": "imagenes/ensayos/grande/diagrama-jose.webp"
+ },
+ {
+  "id": "1jweQpZtsAAPPccP_ttPQpKllZHD1Hdvk",
+  "nombre": "diagrama-manuscrito_fiel_circular_v4.png",
+  "mini": "imagenes/ensayos/mini/diagrama-manuscrito_fiel_circular_v4.webp",
+  "w": 700,
+  "h": 676,
+  "grande": "imagenes/ensayos/grande/diagrama-manuscrito_fiel_circular_v4.webp"
  },
  {
   "id": "1ia8OuOANIYtb6sLMdZba6cVWnboUAckp",
@@ -46,14 +54,6 @@
   "w": 580,
   "h": 700,
   "grande": "imagenes/ensayos/grande/diagrama-naranjasycometas.webp"
- },
- {
-  "id": "1jweQpZtsAAPPccP_ttPQpKllZHD1Hdvk",
-  "nombre": "diagrama_manuscrito_fiel_circular_v4.png",
-  "mini": "imagenes/ensayos/mini/diagrama_manuscrito_fiel_circular_v4.webp",
-  "w": 700,
-  "h": 676,
-  "grande": "imagenes/ensayos/grande/diagrama_manuscrito_fiel_circular_v4.webp"
  },
  {
   "id": "1wqH3MV-vQwycbX2QQJURouJT6_5ge8e4",
