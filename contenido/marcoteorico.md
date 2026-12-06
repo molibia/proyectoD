@@ -51,3 +51,7 @@ A partir de la relación con otrxs activar subjetividades e intervenir en la car
 "It matters what matters we use to think other matters with; it matters what stories we tell to tell other stories with; it matters what knots knot knots, what thoughts think thoughts, what descriptions describe descriptions, what ties tie ties. It matters what stories make worlds, what worlds make stories." (Haraway, p. 12)
 
 Lejos de trazar un línea recta hacia un único origen, la genealogía como método crítico planteado por Andrea Soto Calderón, busca caminos de desvíos, minucias, pormenores guardadas en los discursos de las imágenes, como un método tanto estético como filosófico. Si bien aquí no hablaremos exclusivamente de imágenes, pensar la genealogía crítica como método es un apoyo clave -tal como la cita de Haraway- para enmarcar todos tipo de acciones y operaciones de este proyecto.
+
+## FRASE BORDE
+
+disputar el tiempo histórico - correr el velo de su infraestructura lineal, coherente, objetiva, racional, causal, neutral, transparente y recta//
