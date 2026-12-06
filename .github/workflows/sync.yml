@@ -1,7 +1,7 @@
 name: Actualizar contenido desde Google
 
 # Se corre a mano: pestaña Actions → "Actualizar contenido desde Google" → Run workflow.
-# Trae los referentes, el marco teórico y la bibliografía de sus Google Docs, y las imágenes de ensayos de la carpeta de Drive.
+# Trae los referentes, el marco teórico y la bibliografía de sus Google Docs, los originales de referentes de REFERENTES/imagenes y las imágenes de ensayos de su carpeta de Drive.
 on:
   workflow_dispatch:
 

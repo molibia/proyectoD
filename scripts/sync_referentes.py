@@ -6,9 +6,11 @@ base64), busca las secciones que tienen un nombre de archivo de imagen
 (p. ej. "torrent35.jpg") y agrega al final de referentes.md las que todavía no
 están, guardando su imagen en imagenes/referentes/.
 
-El export del Doc achica las imágenes (~602 px). Si en imagenes/referentes/ ya
-hay un archivo con el mismo nombre (p. ej. el original en alta resolución subido
-a mano), se usa ese archivo y no se sobrescribe con el del Doc.
+El export del Doc achica las imágenes (~602 px). Por eso primero se buscan los
+originales en la carpeta de Drive REFERENTES/imagenes (por nombre, sin importar
+la extensión) y se bajan a imagenes/referentes/. Si ahí ya hay un archivo con el
+mismo nombre que no es la copia del Doc (p. ej. un original subido a mano), se
+usa ese y no se toca.
 
 Las entradas que ya existen en el .md NO se modifican, para no pisar las
 correcciones hechas a mano. Para rehacer una entrada, bórrala del .md (y su
@@ -18,6 +20,7 @@ Uso:  python3 scripts/sync_referentes.py [--dry-run]
 """
 
 import base64
+import html
 import os
 import re
 import sys
@@ -27,6 +30,8 @@ from urllib.parse import urlparse
 
 DOC_ID = os.environ.get("DOC_ID", "1IanvUpH2ZdVfKeIRI0DPBFfOE0LND5OIgGLkUMoFvns")
 EXPORT_URL = f"https://docs.google.com/document/d/{DOC_ID}/export?format=md"
+# Carpeta REFERENTES/imagenes de Drive, con los originales en alta resolución.
+CARPETA_ID = os.environ.get("REFERENTES_CARPETA_ID", "1F8CgfenQyUOwHTlOWpZnli5U9iEemZzt")
 
 RAIZ = Path(__file__).resolve().parent.parent
 MD = RAIZ / "contenido" / "referentes.md"
@@ -45,6 +50,13 @@ RE_ARCHIVO = re.compile(r"^\s*([\w-]+(?:[ \t]+[\w-]+)*)[ \t]*((?:\.(?:jpe?g|png|
 def nombre_archivo(m: re.Match) -> str:
     """'biblio 39.jpeg.jpeg' -> 'biblio39.jpeg' (sin espacios, última extensión)."""
     return re.sub(r"\s+", "", m.group(1)) + "." + m.group(2).rsplit(".", 1)[1]
+
+RE_DRIVE = re.compile(
+    r'<a href="https://drive\.google\.com/(file/d|drive/folders)/([\w-]+)[^"]*".*?'
+    r'class="flip-entry-title">([^<]*)<',
+    re.S,
+)
+EXTS_DRIVE = {".jpg", ".jpeg", ".jfif", ".png", ".gif", ".webp", ".heic", ".tif", ".tiff"}
 RE_ESCAPE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!:~<>|&\"'=])")
 RE_LINK = re.compile(r"\[([^\]]*)\]\(([^)\s]+)\)")
 
@@ -72,6 +84,94 @@ def locales(archivo: str):
 
 def local(archivo: str):
     return next(iter(locales(archivo)), None)
+
+
+def raiz_drive(nombre: str) -> str:
+    """'arakawa37.jpeg.jpg' -> 'arakawa37', 'Biblio 39.JPEG' -> 'biblio39'."""
+    p = Path(nombre)
+    while p.suffix.lower() in EXTS_DRIVE:
+        p = p.with_suffix("")
+    return re.sub(r"\s+", "", p.name).lower()
+
+
+def listar_drive() -> dict:
+    """{raíz del nombre: (nombre, file_id)} de las imágenes de la carpeta de Drive
+    (sin subcarpetas). La carpeta tiene que estar compartida con el enlace."""
+    req = urllib.request.Request(
+        f"https://drive.google.com/embeddedfolderview?id={CARPETA_ID}",
+        headers={"User-Agent": "sync-referentes"},
+    )
+    with urllib.request.urlopen(req, timeout=120) as r:
+        pagina = r.read().decode("utf-8")
+    if "flip-entries" not in pagina:
+        raise RuntimeError("no se pudo leer; ¿sigue compartida con 'cualquier persona con el enlace'?")
+    return {
+        raiz_drive(nombre): (nombre, id_)
+        for tipo, id_, nombre in ((t, i, html.unescape(n).strip()) for t, i, n in RE_DRIVE.findall(pagina))
+        if tipo == "file/d" and Path(nombre).suffix.lower() in EXTS_DRIVE
+    }
+
+
+def extension(datos: bytes):
+    """Extensión según el contenido real del archivo (None si no es un formato web)."""
+    if datos[:3] == b"\xff\xd8\xff":
+        return ".jpg"
+    if datos[:8] == b"\x89PNG\r\n\x1a\n":
+        return ".png"
+    if datos[:4] == b"GIF8":
+        return ".gif"
+    if datos[:4] == b"RIFF" and datos[8:12] == b"WEBP":
+        return ".webp"
+    return None
+
+
+def traer_originales(doc: str, dry: bool = False):
+    """Baja de la carpeta de Drive los originales de las imágenes del Doc que en
+    imagenes/referentes/ todavía no existen o siguen siendo la copia achicada.
+    Se guardan con el mismo nombre; después revisar() cambia el enlace en
+    referentes.md y borra la copia del Doc."""
+    del_doc = {
+        Path(archivo).stem.lower(): base64.b64decode(b64)
+        for _, archivo, _, b64, _ in leer_doc(doc) if b64
+    }
+    try:
+        remotos = listar_drive()
+    except Exception as e:  # noqa: BLE001  (sin Drive, el resto del sync sigue igual)
+        print(f"! Carpeta de Drive de referentes: {e}; no se buscan originales.")
+        return
+    bajadas = 0
+    for raiz, (nombre, file_id) in sorted(remotos.items()):
+        copia = del_doc.get(raiz)
+        if copia is None:
+            continue  # no está en el Doc
+        actuales = locales(raiz + ".jpg")
+        if any(p.read_bytes() != copia for p in actuales):
+            continue  # ya hay un original en el repo
+        try:
+            req = urllib.request.Request(
+                f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t",
+                headers={"User-Agent": "sync-referentes"},
+            )
+            with urllib.request.urlopen(req, timeout=300) as r:
+                datos = r.read()
+        except Exception as e:  # noqa: BLE001
+            print(f"! {nombre}: no se pudo bajar de Drive ({e}); se omite.")
+            continue
+        ext = extension(datos)
+        if ext is None:
+            print(f"! {nombre}: formato no soportado en la web (usa jpg, png, gif o webp); se omite.")
+            continue
+        if datos == copia:
+            continue
+        # Se respeta el nombre que ya tiene en el repo (mayúsculas incluidas). Si la
+        # extensión coincide con la de la copia del Doc, se reemplaza directamente.
+        base = actuales[0].stem if actuales else raiz
+        destino = next((p for p in actuales if p.suffix.lower() == ext), IMGS / (base + ext))
+        print(f"↓ {nombre} (Drive) → imagenes/referentes/{destino.name}")
+        bajadas += 1
+        if not dry:
+            destino.write_bytes(datos)
+    print(f"{bajadas or 'No hay'} original(es) nuevo(s) desde Drive{' (dry run)' if dry else ''}.\n")
 
 
 def limpiar(texto: str) -> str:
@@ -170,8 +270,8 @@ def revisar(doc: str, dry: bool = False):
             "",
             "Estas imágenes se sacaron temporalmente del Google Doc, que las achica "
             "(~602 px de ancho), y por eso se ven borrosas. Sube el original en alta "
-            "resolución a `imagenes/referentes/` con el mismo nombre (la extensión puede "
-            "ser otra) y corre `python3 scripts/revisar_imagenes.py`, o vuelve a correr la action.",
+            "resolución a la carpeta de Drive `REFERENTES/imagenes` con el mismo nombre (la "
+            "extensión puede ser otra) y vuelve a correr la action.",
             "",
         ]
         texto += [f"- [ ] **{t}**: `{n}`" for t, n in pendientes] or ["No hay imágenes pendientes."]
@@ -189,14 +289,15 @@ def avisar(pendientes):
         if os.environ.get("GITHUB_ACTIONS") == "true":
             # Aparece como advertencia amarilla en la página de la action.
             print(f"::warning title=Imagen pendiente::{nombre} ({titulo}) se sacó del Doc; "
-                  f"sube el original a imagenes/referentes/")
+                  f"sube el original a la carpeta de Drive REFERENTES/imagenes")
 
 
 def main():
     dry = "--dry-run" in sys.argv
     doc = descargar()
+    traer_originales(doc, dry)
 
-    actual = MD.read_text(encoding="utf-8")
+    actual =MD.read_text(encoding="utf-8")
     existentes = {Path(n).stem.lower() for _, n in RE_ENTRADA.findall(actual)}
 
     nuevas = []

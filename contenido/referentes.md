@@ -435,7 +435,7 @@ Cosín Aguilar, J. (2005). Francisco Torrent-Guasp (1931-2005). *Revista Españo
 
 ## Mai Flores
 
-![Mai Flores](../imagenes/referentes/mai36.png)
+![Mai Flores](../imagenes/referentes/mai36.jpg)
 
 Arte contemporáneo vs arte tradicional
 
@@ -443,7 +443,7 @@ Facilitado por la autora
 
 ## Biblioteca Cuir
 
-![Biblioteca Cuir](../imagenes/referentes/biblio38.png)
+![Biblioteca Cuir](../imagenes/referentes/biblio38.jpg)
 
 Diagrama Biblioteca Cuir
 
@@ -451,7 +451,7 @@ Facilitado por Cynthia Shuffer
 
 ## Biblioteca Cuir
 
-![Biblioteca Cuir](../imagenes/referentes/biblio40.png)
+![Biblioteca Cuir](../imagenes/referentes/biblio40.jpg)
 
 Diagrama Biblioteca Cuir
 
@@ -459,7 +459,7 @@ Facilitado por Cynthia Shuffer
 
 ## Clasificación de los Cinco Reinos de la vida
 
-![Clasificación de los Cinco Reinos de la vida](../imagenes/referentes/margulis41.png)
+![Clasificación de los Cinco Reinos de la vida](../imagenes/referentes/margulis41.jpg)
 
 Diagrama de los Cinco Reinos de la vida, Lynn Margulis y Karlene Schwartz (1998)
 
@@ -467,7 +467,7 @@ Margulis, L., & Schwartz, K. V. (1998). *Five kingdoms: An illustrated guide to 
 
 ## Discos de oro Voyager
 
-![Discos de oro Voyager](../imagenes/referentes/voyager42.png)
+![Discos de oro Voyager](../imagenes/referentes/voyager42.jpg)
 
 The Sound of Earth record cover, Carl Sagan, Anny Druyan, Timothy Ferris, Frank Drake, Linda Salzman y Jon Lomberg. (1997)
 
@@ -475,7 +475,7 @@ NASA / Jet Propulsion Laboratory. (1977). The Sounds of Earth record cover [Foto
 
 ## Diagrama vinculado al *Mapa de los cuatro colores*
 
-![Diagrama vinculado al *Mapa de los cuatro colores*](../imagenes/referentes/melquiades43.png)
+![Diagrama vinculado al *Mapa de los cuatro colores*](../imagenes/referentes/melquiades43.jpg)
 
 Anillos 12 países 13 países, Mequíades Herrera (s.f).
 
@@ -491,7 +491,7 @@ Jaredwf. (2004). *Mealymachine_jaredwf.png* [Diagrama]. Wikimedia Commons. [comm
 
 ## Composición de Cézanne
 
-![Composición de Cézanne](../imagenes/referentes/loran45.png)
+![Composición de Cézanne](../imagenes/referentes/loran45.jpg)
 
 Diagramas de análisis de la composición de pinturas de Cézanne, Erle Loran (1959)
 
@@ -499,7 +499,7 @@ Loran, E. (1959). Cézanne's composition: Analysis of his form with diagrams and
 
 ## Biblioteca Cuir
 
-![Biblioteca Cuir](../imagenes/referentes/biblio39.png)
+![Biblioteca Cuir](../imagenes/referentes/biblio39.jpg)
 
 Diagrama Biblioteca Cuir
 
