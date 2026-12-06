@@ -46,9 +46,7 @@ Contener la rabia, sofoco, náusea, ira, frustración, miedo, horror y desespera
 
 A partir de la relación con otrxs activar subjetividades e intervenir en la cartografía del presente donde se disputan las fuerzas. Suely Rolnik en sus sugerencias para descolonizar el inconsciente recomienda “practicar el pensamiento en su plena función: indisociablemente ética, estética, política, crítica y clínica. Es decir, re-imaginar el mundo en cada gesto, palabra, relación con el otro (humano y no humano), modo de existir - siempre que la vida así lo exija- (p. 177).
 
-EN MODO DVD:
-
-## Genealogía crítica
+## [x] Genealogía crítica
 
 "It matters what matters we use to think other matters with; it matters what stories we tell to tell other stories with; it matters what knots knot knots, what thoughts think thoughts, what descriptions describe descriptions, what ties tie ties. It matters what stories make worlds, what worlds make stories." (Haraway, p. 12)
 
