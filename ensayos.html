@@ -133,16 +133,14 @@
       });
     }
 
-    function maquetar() {
-      if (!imagenes.length) return;
-      const ancho = document.documentElement.clientWidth - MARGEN * 2;
-      const alto = innerHeight - MARGEN * 2;
-      const minFila = Math.max(70, Math.min(160, innerHeight / 6));
-      const asp = imagenes.map((im) => im.w / im.h);
+    // Las imágenes cuyo archivo empieza con "diagrama-" van en filas propias,
+    // más altas que las del resto (DESTACADA veces, aproximadamente).
+    const DESTACADA = 1.8;
+    const esDiagrama = (im) => /^diagrama-/i.test(im.nombre.split("/").pop());
 
-      // Probar 1..n filas y quedarse con la que más se acerca a llenar la
-      // pantalla sin que ninguna fila quede demasiado baja.
-      // Más filas = filas más altas = mosaico más alto.
+    // Elige cuántas filas usar para que el grupo llene `alto` sin que ninguna
+    // fila quede demasiado baja. Más filas = filas más altas = grupo más alto.
+    function elegirFilas(asp, ancho, alto, minFila) {
       let elegido = null, ultimo = null;
       for (let k = 1; k <= asp.length; k++) {
         const filas = particionar(asp, k);
@@ -154,34 +152,84 @@
         if (!elegido || ultimo.dif < elegido.dif) elegido = ultimo;
         if (total >= alto) break; // desde aquí solo se aleja
       }
-      elegido = elegido || ultimo; // pantalla muy chica: una imagen por fila
+      return elegido || ultimo; // pantalla muy chica: una imagen por fila
+    }
 
-      // Si se pasa un poco del alto, se angosta el mosaico para que quepa justo.
+    // Grupos de imágenes (índices) apilados: primero los diagramas, después el resto.
+    function maquetar() {
+      if (!imagenes.length) return;
+      const ancho = document.documentElement.clientWidth - MARGEN * 2;
+      const alto = innerHeight - MARGEN * 2;
+      const minFila = Math.max(70, Math.min(160, innerHeight / 6));
+      const asp = imagenes.map((im) => im.w / im.h);
+      const idx = imagenes.map((_, i) => i);
+      const grandes = idx.filter((i) => esDiagrama(imagenes[i]));
+      const resto = idx.filter((i) => !esDiagrama(imagenes[i]));
+      const de = (lista) => lista.map((i) => asp[i]);
+      const media = (hs) => hs.reduce((s, h) => s + h, 0) / hs.length;
+
+      // Arma los grupos para un ancho dado; devuelve [{indices, filas, hs}] y el alto total.
+      function armar(anchoG, kGrandes) {
+        const grupos = [];
+        let usado = 0;
+        if (grandes.length) {
+          const filas = particionar(de(grandes), kGrandes);
+          const hs = alturas(de(grandes), filas, anchoG);
+          grupos.push({ indices: grandes, filas, hs });
+          usado = hs.reduce((s, h) => s + h, 0) + GAP * (filas.length - 1);
+        }
+        if (resto.length) {
+          const libre = Math.max(minFila, alto - usado - (usado ? GAP : 0));
+          const r = elegirFilas(de(resto), anchoG, libre, minFila);
+          grupos.push({ indices: resto, filas: r.filas, hs: r.hs });
+          usado += (usado ? GAP : 0) + r.total;
+        }
+        return { grupos, total: usado };
+      }
+
+      // Cuántas filas de diagramas: las que dejan sus filas cerca de DESTACADA
+      // veces la altura de las demás y el mosaico cerca del alto de la pantalla.
+      let mejor = null;
+      for (let k = 1; k <= Math.max(1, grandes.length); k++) {
+        const prueba = armar(ancho, k);
+        const [g, r] = [prueba.grupos[0], prueba.grupos[prueba.grupos.length - 1]];
+        const proporcion = grandes.length && resto.length ? media(g.hs) / media(r.hs) : DESTACADA;
+        const puntaje = Math.abs(Math.log(proporcion / DESTACADA)) + Math.abs(prueba.total - alto) / alto;
+        if (!mejor || puntaje < mejor.puntaje) mejor = { ...prueba, puntaje };
+      }
+
+      // Si se pasa un poco del alto, se angosta el mosaico para que quepa justo
+      // (las alturas de las filas son proporcionales al ancho).
+      // Se mantienen las mismas filas; solo se recalculan sus alturas.
       let anchoFinal = ancho;
-      if (elegido.dif !== undefined && elegido.total > alto && elegido.total < alto * 1.4) {
-        const k = elegido.filas.length;
-        anchoFinal = ancho * (alto - GAP * (k - 1)) / (elegido.total - GAP * (k - 1));
-        elegido.hs = alturas(asp, elegido.filas, anchoFinal);
-        elegido.total = elegido.hs.reduce((s, h) => s + h, 0) + GAP * (k - 1);
+      if (mejor.total > alto && mejor.total < alto * 1.4) {
+        const filasTotales = mejor.grupos.reduce((s, g) => s + g.filas.length, 0);
+        const huecos = GAP * (filasTotales - 1);
+        anchoFinal = ancho * (alto - huecos) / (mejor.total - huecos);
+        for (const g of mejor.grupos) g.hs = alturas(de(g.indices), g.filas, anchoFinal);
       }
 
       let y = 0;
-      elegido.filas.forEach(([i, j], f) => {
-        const h = elegido.hs[f];
-        let x = 0;
-        for (let n = i; n < j; n++) {
-          const w = asp[n] * h;
-          Object.assign(botones[n].style, {
-            left: x + "px", top: y + "px", width: w + "px", height: h + "px",
-          });
-          x += w + GAP;
-        }
-        y += h + GAP;
-      });
+      for (const g of mejor.grupos) {
+        g.filas.forEach(([i, j], f) => {
+          const h = g.hs[f];
+          let x = 0;
+          for (let n = i; n < j; n++) {
+            const k = g.indices[n];
+            const w = asp[k] * h;
+            Object.assign(botones[k].style, {
+              left: x + "px", top: y + "px", width: w + "px", height: h + "px",
+            });
+            x += w + GAP;
+          }
+          y += h + GAP;
+        });
+      }
+      const total = y - GAP;
       Object.assign(mosaico.style, {
         width: anchoFinal + "px",
-        height: elegido.total + "px",
-        margin: `${Math.max(MARGEN, (innerHeight - elegido.total) / 2)}px auto ${MARGEN}px`,
+        height: total + "px",
+        margin: `${Math.max(MARGEN, (innerHeight - total) / 2)}px auto ${MARGEN}px`,
       });
     }
 
