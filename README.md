@@ -125,5 +125,5 @@ La carpeta debe seguir compartida como "cualquier persona con el enlace". El ID 
 
 ### Tipografías
 
-- **Moe** (`typos/moe.otf`): títulos, menú y burbujas.
+- **Moe** (`typos/moe-alineada.otf`): títulos, menú y burbujas. Es `typos/moe.otf` con las letras alineadas a un mismo renglón; se regenera con `python3 scripts/alinear_moe.py` (necesita `pip install fonttools`).
 - **Courier New**: párrafos y textos corridos.

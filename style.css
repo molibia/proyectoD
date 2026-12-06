@@ -1,13 +1,13 @@
 @font-face {
   font-family: "Moe";
-  src: url("typos/moe.otf") format("opentype");
+  src: url("typos/moe-alineada.otf") format("opentype"); /* letras alineadas al renglón: scripts/alinear_moe.py */
   font-display: swap;
 }
 
 /* Versión más gruesa de Moe. Úsala con font-family: "Moe Bold". */
 @font-face {
   font-family: "Moe Bold";
-  src: url("typos/moe-bold.otf") format("opentype");
+  src: url("typos/moe-bold-alineada.otf") format("opentype");
   font-display: swap;
 }
 

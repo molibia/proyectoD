@@ -208,12 +208,13 @@ button.burbuja:focus-visible {
   cursor: pointer;
 }
 
+/* scale-down: las imágenes grandes se achican, las chicas no se estiran (se verían borrosas). */
 .referentes-gif img {
   display: block;
   width: 100%;
   height: 100%;
   margin: 0;
-  object-fit: contain;
+  object-fit: scale-down;
 }
 
 .referentes-gif:focus-visible {
@@ -233,11 +234,12 @@ button.burbuja:focus-visible {
   padding: 2.75rem 1.25rem 1rem; /* arriba: espacio para la × */
 }
 
+/* Tamaño natural como máximo: las imágenes chicas no se estiran. */
 .overlay-referente img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   max-height: 74vh;
-  margin: 0 0 0.75rem;
-  object-fit: contain;
+  margin: 0 auto 0.75rem;
 }
 
 /* Referentes en mosaico: todas las imágenes llenan la pantalla, sin scroll. */
@@ -258,12 +260,14 @@ button.burbuja:focus-visible {
   cursor: pointer;
 }
 
+/* Cada imagen llena su celda; lo que sobra se recorta, centrado. */
 .referentes-mosaico img {
   display: block;
   width: 100%;
   height: 100%;
   margin: 0;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
 .referentes-mosaico button:hover img {
