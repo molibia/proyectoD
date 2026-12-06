@@ -312,3 +312,51 @@ button.burbuja:focus-visible {
   background: #d04a38;
 }
 
+/* Metodología: mano de fondo con una burbuja en la punta de cada dedo. */
+#metodologia {
+  position: fixed;
+  inset: 0;
+  padding: 3.5rem 1rem 1rem; /* arriba: espacio para la flecha de volver */
+}
+
+.mano {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mano-fondo {
+  opacity: 0.6; /* de fondo: que las burbujas destaquen */
+}
+
+.mano-burbuja {
+  --relleno: #f0d6a5;
+  --trazo: #d04a38;
+  cursor: pointer;
+  outline: none;
+}
+
+.mano-burbuja text {
+  font-family: "Moe Bold", "Moe", sans-serif;
+  font-size: 34px;
+  fill: #d04a38;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mano-burbuja:hover,
+.mano-burbuja:focus-visible {
+  --relleno: #d04a38;
+}
+
+.mano-burbuja:hover text,
+.mano-burbuja:focus-visible text {
+  fill: #f0d6a5;
+}
+
+/* Tarjeta ancha, para que el texto largo no se vea tan alto. */
+.overlay-panel.overlay-ancho {
+  width: min(64rem, 100%);
+}

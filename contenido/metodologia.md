@@ -1,23 +1,36 @@
 # Metodología
 
-## Conexiones
+## Contacto
 
-- Desorientación -> Práctica diagramática : se orienta mediante
-- Práctica diagramática <-> Contagio : se alimentan
-- Desorientación -- Elemento 4
+![Contacto](imagenes/metodologia/contacto-1.png)
+Nota. Adaptado de “Quiasma cromosoma recombinación” por Jule Ashmeed. (https\://es.vecteezy.com/arte-vectorial/7165650-quiasma-cromosoma-
+recombinacion). © Uso libre personal y comercial con mención.
 
-## Desorientación
+El **quiasma** es un concepto tomado por flores desde la biología y hace referencia a dos fenómenos: el quiasma óptico como aquel que permite procesar la información visual para que ambos hemisferios cerebrales puedan captar elementos como la profundidad o la distancia; y en términos celulares, el quiasma refiere al puente que existe entre dos cromátidas y permite el proceso de recombinación y es necesaria para la meiosis. Es esta última definición a la que alude la imagen que está un poco más arriba. El quiasma, entonces, sería también un umbral. Un momento/espacio donde se da el intercambio necesario para la futura reproducción celular en donde gracias a un pequeño puente entre cromátidas cada una deja un pedazo de la otra en la otra. Es una metáfora que refleja los intentos que hay no solo en los modos de llevar a cabo esta investigación, sino también la metodología para la construcción de estos diagramas y sistemas. Asimismo, es ese entremedio que permite hacerse un hueco, como también dice val flores, donde los elementos del mundo se contagian al momento de existir. Todo lo cual aparece fuertemente en los diagramas.
 
-Acá va a aparecer texto que va a llevar al texto sobre desorientación
+![Contacto](imagenes/metodologia/contacto-2.png)
+Nota. De “Contar es escuchar” por Ursula K. Le Guin, 2017\. © Círculo de Tiza.
 
-## Práctica diagramática
-
-Acá hablamos de Gráfesis de Johanna Drucker
+En el caso de la segunda autora, se trata del modelo de comunicación que plantea Ursula en su ensayo *Contar es escuchar* del libro homónimo (2018) en el cual analiza los diversos modos de comunicación en la era de la tecnología, poniendo en jaque el modelo mecánico de emisor y receptor; lo que sucede con la televisión y la radio como entes comunicantes; con la comunicación oral y situada; el silencio y la lectura. En el ensayo también propone ilustraciones realizadas por ella misma de cómo imagina cada uno de estos modelos. Hay uno en particular asociado al modelo de comunicación oral conversacional y que está basado en las amebas al tener relaciones sexuales, donde hay un momento de intercambio y fundición de material genético de manera realmente recíproca. Las amebas carecen de género o jerarquía (p. 246). Lo mismo sucede en la conversación y la escucha cuando las personas permutan trozos de ellxs mismxs, sus experiencias y deseos para poder contar algo, de ahí que contar siempre implique escuchar. Es a partir de esta fundición entre amebas y la analogía que hace Ursula K. Le Guin para reflejar su propuesta, que se configuran los modos en que aparecen los sistemas, de manera contagiosa y siempre influenciándose. Y es también una de las formas posibles de habitar este modo de hacer, sin dar órdenes ni reglas, la imaginación como la posibilidad de encontrar otras vías posibles hacia el entendimiento y la forma de encarnar estos modos de ver y estar en el mundo.
 
 ## Contagio
 
-Consiste en contagiar
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris vehicula sodales enim, sit amet dictum nisi placerat eu. Aenean at mauris et urna suscipit pharetra sit amet id ligula. Nunc pharetra vitae magna eu ullamcorper. Mauris vestibulum dignissim elit, nec varius lacus tempus id. Fusce tempus vehicula sem a feugiat. Proin lacinia elementum ante vehicula vulputate. Cras interdum libero eu felis fringilla, sed tempus arcu imperdiet. Sed libero ipsum, vulputate vel felis vel, finibus ultrices ex. Mauris a odio vitae odio tempus dictum. Maecenas et lorem a sem porttitor lobortis quis nec libero. Aenean feugiat feugiat enim, et pretium lacus mattis eleifend. Vestibulum quis laoreet lectus, sit amet vulputate quam. Donec sollicitudin egestas elit, ac posuere dolor tristique id. Etiam ultrices ultrices turpis, id molestie nisi rhoncus sit amet. Sed vitae viverra ipsum. Ut posuere neque in turpis dictum, a placerat neque tempor.
 
-## Elemento 4
+Duis tincidunt nibh et rutrum sagittis. Phasellus laoreet orci vel euismod porta. Aenean nulla urna, pellentesque quis ligula ut, hendrerit consectetur sem. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. In ac hendrerit enim. Maecenas malesuada lacus sit amet magna consectetur tristique. Nam mi lacus, sagittis eu diam et, aliquam dapibus velit. Aenean pretium, lectus vulputate malesuada suscipit, mi neque maximus lacus, a iaculis ligula lacus ac risus. Donec dignissim quam mollis ipsum hendrerit, eget rhoncus est rutrum. Donec et neque non felis sodales malesuada non vitae nunc. In hac habitasse platea dictumst. Integer tincidunt neque non elementum imperdiet.
 
-Otro elemento de este marco teórico
+## Transposición
+
+Para Rosi Braidotti (2006) el término **transposiciones** proviene tanto de la música como de la genética. Tiene que ver con un salto que atraviesa fronteras en “el sentido cualitativo de multiplicidades complejas” (p. 14). Es un movimiento que no solo se entreteje, sino que también permite variaciones y cambios en sistemas discontinuos (en el caso de la música). “Se crea así una especie de espacio intermedio de zigzag y cruce: no lineal pero tampoco caótico; nómada y, sin embargo, responsable y comprometido; creativo, pero también cognitivamente válido; discursivo y también materialmente corporizado en el conjunto: es coherente sin caer en la racionalidad instrumental” (p. 14). Propone este término como un gesto que constituye estilo en el sentido de creatividad conceptual y que por ende se podría explicar: tal “como un mapa del clima, una impresión genética o una huella digital, se puede dar una descripción de lo que habrá sido —en primera instancia— una efusión fluida de devenir" (p. 19).
+
+## Maraña
+
+Cuando Donna Haraway (1995) habla de la encarnación feminista como nudos (también en Castillo, 2011), propone que hay otros modos de encarnar y ordenar la información más allá de la linealidad. Ahí menciona que “las marañas pueden tener la propiedad de la sistematicidad o, incluso, de los sistemas globales estructurados centralmente con profundos filamentos y tenaces zarcillos incrustados en el tiempo, el espacio y la conciencia, las dimensiones de la historia del mundo” (p.19). Con el pasar del tiempo insiste en estas otras formas de sistematización de la información hasta llegar (tal como veíamos anteriormente) a las prácticas Sf, sigla que contiene también a las figuras de cuerdas (*string figures).* Haraway piensa las figuras de cuerdas (2011) como una estrategia de retransmisión a través de la creación continua de patrones para pensar y hacer con otrxs que se pasan de mano en mano. La posibilidad de sistematizar **enmarañadamente** algo que es aparentemente caótico implica una forma de relacionarse y ordenarse desde el enredo y el caos \-que es más parecido a la historia y la realidad que una línea continua y recta-, tal como los juegos de cuerda que representan una forma de “pensar y hacer prácticas también, prácticas pedagógicas y performances cosmológicas” (p. 14). Con la apertura para devenir en y con otrxs humanos y no, suman también a la transposición como modo de encarnar el pensamiento diagramático en esta investigación.
+
+## Montaje
+
+Pensar el *Atlas Mnemosyne* como una forma visual de construir pensamiento hace que pensar los modos que usó Warburg para la construcción de sus paneles sea una obligación. De este laboratorio de imágenes que construyó Aby es que proviene el montaje, como un modo de mostrar esta vitalidad de las imágenes y por ende de nuestros cuerpos también, una forma de invitarnos a leerlas entre ellas, en el mundo y con el mundo también. Sobre estos modos de montaje y atlas, Didi- Huberman menciona que:
+
+Podemos hacer montones, constelaciones. Podemos descubrir nuevas analogías, nuevos trayectos de pensamiento. Al modificar el orden, hacemos que las *imágenes tomen una posición.* Una mesa no usa ni para establecer una clasificación definitiva, ni un inventario exhaustivo, ni para catalogar de una vez por todas \-como en un diccionario, un archivo o una enciclopedia-, sino para recoger segmentos, trozos de la parcelación del mundo, respetar su multiplicidad, su heterogeneidad. Y para otorgar *legibilidad* a las relaciones puestas en evidencia” (2010, p. 4).
+
+Me parece interesante y provechoso para la misión a la que me aventuro en este trabajo de concebir la mesa como un espacio de montaje, como un lugar donde montar (pensando las imágenes en su sentido más desbordado y potencial) estos sistemas de escritura diagramática que permitan su recomposición y proponer así modos de legibilidad del mundo más que categorías que funcionen como sentencias absolutas.

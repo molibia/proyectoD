@@ -37,6 +37,29 @@
       user-select: none;
     }
 
+    /* Frase alrededor de la pantalla (sección "FRASE BORDE" del .md): una sola
+       cinta de texto que recorre el contorno y dobla en las esquinas. */
+    .borde {
+      position: fixed;
+      inset: 0;
+      z-index: 4; /* sobre las burbujas, bajo la flecha de volver y la tarjeta */
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      user-select: none;
+    }
+    .borde[hidden] { display: none; }
+    .borde text {
+      fill: var(--negro);
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      dominant-baseline: central;
+    }
+    /* con la frase en el borde, la flecha de volver entra al marco para no taparla */
+    body:has(.borde:not([hidden])) .volver { top: 26px; left: 26px; }
+
     /* Tarjeta */
     .tarjeta-fondo {
       position: fixed;
@@ -57,10 +80,10 @@
     }
     .tarjeta {
       position: relative;
-      width: min(32rem, 100%);
+      width: min(64rem, 100%); /* ancha: líneas más largas, tarjeta menos alta */
       max-height: 85vh;
       overflow-y: auto;
-      padding: 2rem 1.75rem 1.75rem;
+      padding: 2.25rem 2.5rem 1.75rem;
       background: var(--ambar);
       border: 2.5px solid var(--negro);
       border-radius: 1.5rem;
@@ -94,6 +117,11 @@
     <svg id="burbujas" aria-label="Elementos del marco teórico"></svg>
   </main>
 
+  <svg class="borde" hidden aria-hidden="true">
+    <path id="borde-camino" fill="none"/>
+    <text><textPath href="#borde-camino"></textPath></text>
+  </svg>
+
   <div class="tarjeta-fondo" id="tarjeta-fondo" aria-hidden="true">
     <article class="tarjeta" role="dialog" aria-modal="true" aria-labelledby="tarjeta-titulo">
       <button class="tarjeta-cerrar" type="button" aria-label="Cerrar">×</button>
@@ -107,6 +135,8 @@
   // cada "## Encabezado" es una burbuja y el texto debajo va a su tarjeta.
   // Un encabezado que empieza con "[x]" es una burbuja libre: rebota por la
   // pantalla como el logo del DVD y se abre paso empujando a las demás.
+  // La sección "## FRASE BORDE" no es burbuja: su texto se repite en los cuatro
+  // bordes de la pantalla.
   function parsear(md) {
     return md
       .split(/^## /m)
@@ -122,8 +152,46 @@
 
   fetch("contenido/marcoteorico.md")
     .then((r) => r.text())
-    .then((md) => iniciar(parsear(md)))
+    .then((md) => {
+      const elementos = parsear(md);
+      const frase = elementos.find((el) => /^frase borde$/i.test(el.titulo));
+      if (frase) ponerBorde(frase.parrafos.join(" "));
+      iniciar(elementos.filter((el) => el !== frase));
+    })
     .catch(() => iniciar([]));
+
+  // La frase recorre el contorno de la pantalla como una sola cinta (en el
+  // sentido de las agujas del reloj, desde la esquina de arriba a la izquierda),
+  // repetida hasta dar la vuelta completa; lo que sobra se corta.
+  function ponerBorde(frase) {
+    frase = frase.trim();
+    if (!frase) return;
+    if (!frase.endsWith("//")) frase += " //";
+    const svg = document.querySelector(".borde");
+    const camino = document.getElementById("borde-camino");
+    const textPath = svg.querySelector("textPath");
+    const MARGEN = 13; // distancia del centro de la línea de texto al borde de la ventana
+    const CURVA = 14;  // radio con que dobla en las esquinas
+
+    function trazar() {
+      const W = innerWidth, H = innerHeight, m = MARGEN, r = CURVA;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      camino.setAttribute("d",
+        `M${m + r},${m} H${W - m - r} A${r},${r} 0 0 1 ${W - m},${m + r} ` +
+        `V${H - m - r} A${r},${r} 0 0 1 ${W - m - r},${H - m} ` +
+        `H${m + r} A${r},${r} 0 0 1 ${m},${H - m - r} ` +
+        `V${m + r} A${r},${r} 0 0 1 ${m + r},${m}`);
+      // repetir la frase hasta cubrir todo el contorno
+      textPath.textContent = frase;
+      const largoFrase = textPath.getComputedTextLength() || frase.length * 9;
+      const vueltas = Math.ceil(camino.getTotalLength() / largoFrase) + 1;
+      textPath.textContent = Array(vueltas).fill(frase).join(" ");
+    }
+    svg.removeAttribute("hidden");
+    svg.setAttribute("aria-label", frase);
+    trazar();
+    addEventListener("resize", trazar);
+  }
 
   function iniciar(ELEMENTOS) {
     const TAMANOS = [1.0, 0.85, 0.95, 0.78]; // radio relativo de cada burbuja

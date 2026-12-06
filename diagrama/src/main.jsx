@@ -5,6 +5,7 @@ import Diagrama from "./Diagrama.jsx";
 import Marco from "./marco.jsx";
 import Referentes from "./referentes.jsx";
 import Biblio from "./biblio.jsx";
+import Mano from "./mano.jsx";
 import { nodes, edges } from "./datos.js";
 
 const inicio = document.getElementById("diagrama");
@@ -18,3 +19,6 @@ if (referentes) createRoot(referentes).render(<Referentes modo={referentes.datas
 
 const biblio = document.getElementById("biblio");
 if (biblio) createRoot(biblio).render(<Biblio />);
+
+const metodologia = document.getElementById("metodologia");
+if (metodologia) createRoot(metodologia).render(<Mano archivo={metodologia.dataset.md} />);
