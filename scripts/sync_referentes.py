@@ -129,10 +129,14 @@ def traer_originales(doc: str, dry: bool = False):
     """Baja de la carpeta de Drive los originales de las imágenes del Doc que en
     imagenes/referentes/ todavía no existen o siguen siendo la copia achicada.
     Se guardan con el mismo nombre; después revisar() cambia el enlace en
-    referentes.md y borra la copia del Doc."""
-    del_doc = {
-        Path(archivo).stem.lower(): base64.b64decode(b64)
-        for _, archivo, _, b64, _ in leer_doc(doc) if b64
+    referentes.md y borra la copia del Doc.
+
+    También baja el original de las entradas que no tienen imagen en el Doc (por
+    ejemplo, si la imagen quedó pegada en el título): basta con que el nombre
+    de archivo de la entrada esté en la carpeta de Drive."""
+    del_doc = {  # raíz del nombre -> copia del Doc (None si la entrada no tiene imagen)
+        Path(archivo).stem.lower(): (base64.b64decode(b64) if b64 else None)
+        for _, archivo, _, b64, _ in leer_doc(doc)
     }
     try:
         remotos = listar_drive()
@@ -141,10 +145,12 @@ def traer_originales(doc: str, dry: bool = False):
         return
     bajadas = 0
     for raiz, (nombre, file_id) in sorted(remotos.items()):
-        copia = del_doc.get(raiz)
-        if copia is None:
+        if raiz not in del_doc:
             continue  # no está en el Doc
+        copia = del_doc[raiz]
         actuales = locales(raiz + ".jpg")
+        if copia is None and actuales:
+            continue  # sin imagen en el Doc, pero ya está en el repo
         if any(p.read_bytes() != copia for p in actuales):
             continue  # ya hay un original en el repo
         try:

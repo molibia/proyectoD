@@ -656,3 +656,27 @@ Crawford, K., & Joler, V. (2018). *Anatomy of an AI system: The Amazon Echo as a
 Trump family crypto projects, Molly White (2025).
 
 White, M. (2025, 4 de junio). *Trump family crypto projects* [Diagrama]. Molly White. [mollywhite.net](https://www.mollywhite.net/micro/entry/202506041524)
+
+## Diagrama exposición “La fundación”
+
+![Diagrama exposición “La fundación”](../imagenes/referentes/jose66.jpg)
+
+Diagrama de exposición “La fundación”, Galería Gabriela Mistral, Jose Ulloa (2018).
+
+Cortesía del artista
+
+## ECOSISTEMA
+
+![ECOSISTEMA](../imagenes/referentes/jose67.jpg)
+
+Diagrama de acero cortado en láser, proyecto “El poder de las rocas”, Centro Cultural Palace, Coquimbo, Jose Ulloa & Ignacio Helmke (2021). [files.cargocollective.com](https://files.cargocollective.com/c792263/ELPODER-DE-LAS-ROCAS_catalogoweb.pdf)
+
+Cortesía del artista
+
+## Galvarino
+
+![Galvarino](../imagenes/referentes/jose65.jpg)
+
+Diagrama de Galvarino, parte del libro de artista “EXTEMPORÁNEA”, Jose Ulloa (2021)
+
+Cortesía del artista
