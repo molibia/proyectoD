@@ -56,6 +56,14 @@
   "grande": "imagenes/ensayos/grande/diagrama-naranjasycometas.webp"
  },
  {
+  "id": "1h-RxDMlUOB8bOFCE1jsiK38yHo9pZ8gS",
+  "nombre": "diagrama-portada.jpg",
+  "mini": "imagenes/ensayos/mini/diagrama-portada.webp",
+  "w": 700,
+  "h": 547,
+  "grande": "imagenes/ensayos/grande/diagrama-portada.webp"
+ },
+ {
   "id": "1wqH3MV-vQwycbX2QQJURouJT6_5ge8e4",
   "nombre": "jose.jpeg",
   "mini": "imagenes/ensayos/mini/jose.webp",

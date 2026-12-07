@@ -680,3 +680,29 @@ Cortesía del artista
 Diagrama de Galvarino, parte del libro de artista “EXTEMPORÁNEA”, Jose Ulloa (2021)
 
 Cortesía del artista
+
+## Todo es posible
+
+![Todo es posible](../imagenes/referentes/todoesposible.jpg)
+
+Todo es posible, Guridi (2026)
+
+Nieto Guridi, R. [@guridi__]. (2026, 6 de diciembre). [Ilustración esquemática con los textos «Todo es posible», «Caminos», «Proyectos», «Injerencias de la realidad» y «Rumiación»] [Fotografía]. Instagram. [instagram.com](https://www.instagram.com/p/Dgnr3N-tYOy/)
+
+## Navigating, meaning
+
+![Navigating, meaning](../imagenes/referentes/mueller.png)
+
+Navigating, meaning (asked, be, for, might, there, we, whoever), Kristen Mueller (2014)
+
+Fuente: [instagram.com](https://www.instagram.com/p/CrDfBIDNeaY/)
+
+Mueller, K. (2014). *Language to cover a page*. Motto Books.
+
+## How to be lucky
+
+![How to be lucky](../imagenes/referentes/lucky.png)
+
+How to be lucky, River (2026)
+
+River. [@river_wip]. (2026, 30 de septiembre). *HOW TO BE LUCKY. Luck refuses to be predictable*.Instagram. [instagram.com](https://www.instagram.com/p/Dd7LqvyPgbY/)
