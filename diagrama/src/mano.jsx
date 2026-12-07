@@ -25,6 +25,21 @@ const LUGARES = {
   transposicion: { x: 1385, y: 525, ang: 0, largo: 370, alto: 70 },   // a la derecha del corchete del meñique
   marana: { x: 272, y: 822, ang: 0, largo: 200, alto: 70 },           // junto a la línea del pulgar
 };
+// Dedo de cada sección, para que también se pueda hacer clic en él (área
+// invisible sobre el dibujo, en sus coordenadas): puntos del contorno.
+const DEDOS = {
+  // índice y medio cruzados
+  "contacto & contagio":
+    "585,165 610,155 660,210 715,150 755,155 750,230 725,300 760,390 780,510 670,515 600,505 605,420 625,320 595,250",
+  // anular, con el anillo
+  montaje: "850,180 880,175 925,195 935,260 920,410 905,500 890,525 810,515 800,495 820,410 840,300 845,230",
+  // meñique
+  transposicion: "1080,410 1115,415 1130,440 1110,520 1060,600 990,680 920,600 880,570 960,530 1020,490 1050,450",
+  // pulgar
+  marana: "250,600 320,590 400,615 490,660 530,665 570,620 560,700 510,800 500,830 440,770 370,720 280,660 250,630",
+};
+DEDOS.contacto = DEDOS["contacto & contagio"]; // si se separan, el dedo cruzado abre contacto
+
 // Secciones que por ahora no se muestran (títulos sin tildes ni mayúsculas).
 const OCULTAS = [];
 // Si aparece una sección nueva sin lugar, va sobre la palma.
@@ -34,6 +49,29 @@ const PALMA = [
   { x: 700, y: 660, ang: 0, largo: 300, alto: 60 },
   { x: 700, y: 960, ang: 0, largo: 300, alto: 60 },
 ];
+
+// Área para hacer clic: la envolvente del dedo y de la caja de su título, así
+// no queda espacio vacío entre la palabra y el dedo.
+function area(dedo, lugar) {
+  const pts = dedo.split(" ").map((p) => p.split(",").map(Number));
+  const ancho = lugar.largo, alto = lugar.alto * (lugar.partir ? 2.4 : 1.3);
+  const x0 = lugar.derecha ? lugar.x - ancho : lugar.x - ancho / 2;
+  const y0 = lugar.y - alto / 2;
+  pts.push([x0, y0], [x0 + ancho, y0], [x0 + ancho, y0 + alto], [x0, y0 + alto]);
+  // envolvente convexa (cadena monótona)
+  pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const giro = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const media = (lista) => {
+    const r = [];
+    for (const p of lista) {
+      while (r.length >= 2 && giro(r[r.length - 2], r[r.length - 1], p) <= 0) r.pop();
+      r.push(p);
+    }
+    r.pop();
+    return r;
+  };
+  return [...media(pts), ...media([...pts].reverse())].map((p) => p.join(",")).join(" ");
+}
 
 const clave = (t) =>
   t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -141,9 +179,24 @@ export default function Mano({ archivo = "contenido/metodologia.md" }) {
     <>
       <svg className="mano" viewBox={VISTA} preserveAspectRatio="xMidYMid meet" aria-label="Metodología">
         <image className="mano-fondo" href={FONDO.href} width={FONDO.w} height={FONDO.h} aria-hidden="true" />
-        {visibles.map(({ s, lugar }, i) => (
-          <Dedo key={s.titulo + i} seccion={s} lugar={lugar} onAbrir={setAbierta} />
-        ))}
+        {visibles.map(({ s, lugar }, i) => {
+          const dedo = DEDOS[clave(s.titulo)];
+          return (
+            // cada sección: su área (dedo + palabra + lo que hay entre ellos) y
+            // su título; al pasar el mouse por cualquier parte, el título crece
+            <g key={s.titulo + i} className="mano-seccion">
+              {dedo && (
+                <polygon
+                  className="mano-dedo-zona"
+                  points={area(dedo, lugar)}
+                  onClick={() => setAbierta(s)}
+                  aria-hidden="true"
+                />
+              )}
+              <Dedo seccion={s} lugar={lugar} onAbrir={setAbierta} />
+            </g>
+          );
+        })}
       </svg>
       {abierta && (
         <div className="overlay" onClick={() => setAbierta(null)}>

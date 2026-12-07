@@ -330,6 +330,12 @@ button.burbuja:focus-visible {
   opacity: 0.6; /* de fondo: que los títulos destaquen */
 }
 
+/* área de cada sección (dedo, palabra y lo que hay entre ellos): invisible */
+.mano-dedo-zona {
+  fill: transparent;
+  cursor: pointer;
+}
+
 .mano-dedo {
   --papel: #f0d6a5;
   --tinta: #d04a38;
@@ -344,7 +350,7 @@ button.burbuja:focus-visible {
   transition: transform 0.15s ease-out;
 }
 
-.mano-dedo:hover .mano-dedo-cuerpo,
+.mano-seccion:hover .mano-dedo-cuerpo,
 .mano-dedo:focus-visible .mano-dedo-cuerpo {
   transform: scale(1.1);
 }
