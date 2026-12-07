@@ -1,36 +1,42 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { marked } from "marked";
 
-// Metodología: de fondo, una mano dibujada (vectorizada de un grabado:
-// imagenes/mano-metodologia.svg) y el título de cada sección del .md escrito a
-// lo largo de un dedo. No es un diagrama: nada se arrastra ni se desplaza.
+// Metodología: de fondo, una mano dibujada a mano con corchetes que marcan
+// zonas (vectorizada y sin sus textos: imagenes/mano-metodologia.svg), y el
+// título de cada sección del .md escrito junto a su corchete.
+// No es un diagrama: nada se arrastra ni se desplaza.
 
-const FONDO = { href: "imagenes/mano-metodologia.svg", w: 1219, h: 1290 };
-// Coordenadas del dibujo, con un pequeño margen.
-const VISTA = "-20 -20 1260 1330";
+const FONDO = { href: "imagenes/mano-metodologia.svg", w: 1600, h: 1164 };
+// Parte del dibujo que se muestra (deja fuera el margen vacío de arriba).
+const VISTA = "0 20 1600 1150";
 
 // Dónde va cada sección, según su título (sin tildes ni mayúsculas), en
-// coordenadas del dibujo: centro del texto, ángulo (grados, siguiendo el dedo),
-// largo máximo y alto máximo de las letras. El texto se achica si no cabe.
+// coordenadas del dibujo: centro del texto, ángulo en grados, largo máximo y
+// tamaño de letra máximo (el texto se achica si no cabe en el largo).
+// partir: el título va en dos líneas, cortado después del «&».
+// derecha: x es el borde derecho del texto (justificado a la derecha).
 const LUGARES = {
-  contacto: { x: 488, y: 250, ang: -75, largo: 160, alto: 26 },       // por fuera del índice (el dedo cruzado de adelante), del lado del pulgar; arriba pisa la punta del medio
-  contagio: { x: 696, y: 300, ang: -103, largo: 170, alto: 24 },      // por fuera del dedo medio, hacia el anular
-  transposicion: { x: 226, y: 724, ang: 27, largo: 190, alto: 28 },   // pulgar
-  marana: { x: 826, y: 268, ang: -81, largo: 180, alto: 30 },         // anular, el del anillo
-  montaje: { x: 1022, y: 536, ang: -54, largo: 150, alto: 28 },       // meñique
+  // a la izquierda del corchete de los dedos cruzados, justificado contra él
+  "contacto & contagio": { x: 495, y: 290, ang: 0, largo: 300, alto: 64, partir: true, derecha: true },
+  // si vuelven a separarse, una sobre otra en ese mismo lugar
+  contacto: { x: 495, y: 255, ang: 0, largo: 300, alto: 64, derecha: true },
+  contagio: { x: 495, y: 330, ang: 0, largo: 300, alto: 64, derecha: true },
+  montaje: { x: 1000, y: 70, ang: 0, largo: 240, alto: 70 },          // sobre el corchete del anular
+  transposicion: { x: 1385, y: 525, ang: 0, largo: 370, alto: 70 },   // a la derecha del corchete del meñique
+  marana: { x: 272, y: 822, ang: 0, largo: 200, alto: 70 },           // junto a la línea del pulgar
 };
 // Secciones que por ahora no se muestran (títulos sin tildes ni mayúsculas).
 const OCULTAS = [];
 // Si aparece una sección nueva sin lugar, va sobre la palma.
 const PALMA = [
-  { x: 600, y: 820, ang: 0, largo: 300, alto: 44 },
-  { x: 560, y: 960, ang: 0, largo: 300, alto: 44 },
-  { x: 640, y: 700, ang: 0, largo: 300, alto: 44 },
-  { x: 600, y: 1080, ang: 0, largo: 300, alto: 44 },
+  { x: 700, y: 760, ang: 0, largo: 300, alto: 60 },
+  { x: 700, y: 860, ang: 0, largo: 300, alto: 60 },
+  { x: 700, y: 660, ang: 0, largo: 300, alto: 60 },
+  { x: 700, y: 960, ang: 0, largo: 300, alto: 60 },
 ];
 
 const clave = (t) =>
-  t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 
 function parsear(md) {
   return md
@@ -54,14 +60,17 @@ function Dedo({ seccion, lugar, onAbrir }) {
       t.setAttribute("font-size", "100");
       const bb = t.getBBox();
       const fs = Math.min(lugar.alto, (lugar.largo * 100) / (bb.width || 1));
+      t.setAttribute("font-size", fs); // dejarlo ya en su tamaño: React no lo repone si no cambió
       const k = fs / 100;
       setCaja({ fs, x: bb.x * k, y: bb.y * k, w: bb.width * k, h: bb.height * k });
     };
     medir();
-    document.fonts?.ready.then(medir); // volver a medir cuando cargue Moe
+    // volver a medir cuando cargue Moe: con otra fuente el largo no es el mismo
+    document.fonts?.load('100px "Moe Bold"').then(medir, () => {});
   }, [seccion.titulo, lugar]);
 
-  const pad = caja ? caja.h * 0.25 : 0;
+  const lineas = lugar.partir ? seccion.titulo.split(/(?<=&)\s+/) : [seccion.titulo];
+  const pad = caja ? caja.fs * 0.25 : 0;
   return (
     <g
       className="mano-dedo"
@@ -88,8 +97,16 @@ function Dedo({ seccion, lugar, onAbrir }) {
             rx={pad}
           />
         )}
-        <text ref={texto} dy="0.06em" fontSize={caja ? caja.fs : 100} style={{ visibility: caja ? "visible" : "hidden" }}>
-          {seccion.titulo}
+        <text
+          ref={texto}
+          fontSize={caja ? caja.fs : 100}
+          style={{ visibility: caja ? "visible" : "hidden", textAnchor: lugar.derecha ? "end" : "middle" }}
+        >
+          {lineas.map((l, i) => (
+            <tspan key={i} x="0" dy={i === 0 ? `${-(lineas.length - 1) * 0.55 + 0.06}em` : "1.1em"}>
+              {l}
+            </tspan>
+          ))}
         </text>
       </g>
     </g>

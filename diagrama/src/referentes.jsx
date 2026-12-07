@@ -113,9 +113,20 @@ function Gif({ items, onAbrir, pausado }) {
 }
 
 // Modo mosaico: todas las imágenes a la vez, llenando la pantalla sin scroll.
+// Arriba a la izquierda queda un hueco para la manícula de volver: una celda,
+// o las que hagan falta si las celdas son más chicas que la mano (pantallas angostas).
+const HUECO = { w: 100, h: 90 }; // px que ocupa la manícula con su margen
 function Mosaico({ items, onAbrir }) {
   const { w, h } = useTamanoVentana();
-  const { cols, filas } = grilla(items.length, w, h);
+  let g = grilla(items.length + 1, w, h), hueco = { c: 1, f: 1 };
+  for (let k = 0; k < 3; k++) {
+    const c = Math.min(g.cols, Math.ceil(HUECO.w / (w / g.cols)));
+    const f = Math.min(g.filas, Math.ceil(HUECO.h / (h / g.filas)));
+    if (c === hueco.c && f === hueco.f) break;
+    hueco = { c, f };
+    g = grilla(items.length + c * f, w, h);
+  }
+  const { cols, filas } = g;
   return (
     <div
       className="referentes-mosaico"
@@ -124,6 +135,11 @@ function Mosaico({ items, onAbrir }) {
         gridTemplateRows: `repeat(${filas}, minmax(0, 1fr))`,
       }}
     >
+      <div
+        className="referentes-mosaico-volver"
+        aria-hidden="true"
+        style={{ gridColumn: `span ${hueco.c}`, gridRow: `span ${hueco.f}` }}
+      />
       {items.map((it) => (
         <button
           key={it.src}

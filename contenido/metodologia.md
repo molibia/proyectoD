@@ -1,23 +1,10 @@
 # Metodología
 
-## Contacto
-
-![Contacto](imagenes/metodologia/contacto-1.png)
-Nota. Adaptado de “Quiasma cromosoma recombinación” por Jule Ashmeed. (https\://es.vecteezy.com/arte-vectorial/7165650-quiasma-cromosoma-
-recombinacion). © Uso libre personal y comercial con mención.
+## Contacto & contagio
 
 El **quiasma** es un concepto tomado por flores desde la biología y hace referencia a dos fenómenos: el quiasma óptico como aquel que permite procesar la información visual para que ambos hemisferios cerebrales puedan captar elementos como la profundidad o la distancia; y en términos celulares, el quiasma refiere al puente que existe entre dos cromátidas y permite el proceso de recombinación y es necesaria para la meiosis. Es esta última definición a la que alude la imagen que está un poco más arriba. El quiasma, entonces, sería también un umbral. Un momento/espacio donde se da el intercambio necesario para la futura reproducción celular en donde gracias a un pequeño puente entre cromátidas cada una deja un pedazo de la otra en la otra. Es una metáfora que refleja los intentos que hay no solo en los modos de llevar a cabo esta investigación, sino también la metodología para la construcción de estos diagramas y sistemas. Asimismo, es ese entremedio que permite hacerse un hueco, como también dice val flores, donde los elementos del mundo se contagian al momento de existir. Todo lo cual aparece fuertemente en los diagramas.
 
-![Contacto](imagenes/metodologia/contacto-2.png)
-Nota. De “Contar es escuchar” por Ursula K. Le Guin, 2017\. © Círculo de Tiza.
-
 En el caso de la segunda autora, se trata del modelo de comunicación que plantea Ursula en su ensayo *Contar es escuchar* del libro homónimo (2018) en el cual analiza los diversos modos de comunicación en la era de la tecnología, poniendo en jaque el modelo mecánico de emisor y receptor; lo que sucede con la televisión y la radio como entes comunicantes; con la comunicación oral y situada; el silencio y la lectura. En el ensayo también propone ilustraciones realizadas por ella misma de cómo imagina cada uno de estos modelos. Hay uno en particular asociado al modelo de comunicación oral conversacional y que está basado en las amebas al tener relaciones sexuales, donde hay un momento de intercambio y fundición de material genético de manera realmente recíproca. Las amebas carecen de género o jerarquía (p. 246). Lo mismo sucede en la conversación y la escucha cuando las personas permutan trozos de ellxs mismxs, sus experiencias y deseos para poder contar algo, de ahí que contar siempre implique escuchar. Es a partir de esta fundición entre amebas y la analogía que hace Ursula K. Le Guin para reflejar su propuesta, que se configuran los modos en que aparecen los sistemas, de manera contagiosa y siempre influenciándose. Y es también una de las formas posibles de habitar este modo de hacer, sin dar órdenes ni reglas, la imaginación como la posibilidad de encontrar otras vías posibles hacia el entendimiento y la forma de encarnar estos modos de ver y estar en el mundo.
-
-## Contagio
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris vehicula sodales enim, sit amet dictum nisi placerat eu. Aenean at mauris et urna suscipit pharetra sit amet id ligula. Nunc pharetra vitae magna eu ullamcorper. Mauris vestibulum dignissim elit, nec varius lacus tempus id. Fusce tempus vehicula sem a feugiat. Proin lacinia elementum ante vehicula vulputate. Cras interdum libero eu felis fringilla, sed tempus arcu imperdiet. Sed libero ipsum, vulputate vel felis vel, finibus ultrices ex. Mauris a odio vitae odio tempus dictum. Maecenas et lorem a sem porttitor lobortis quis nec libero. Aenean feugiat feugiat enim, et pretium lacus mattis eleifend. Vestibulum quis laoreet lectus, sit amet vulputate quam. Donec sollicitudin egestas elit, ac posuere dolor tristique id. Etiam ultrices ultrices turpis, id molestie nisi rhoncus sit amet. Sed vitae viverra ipsum. Ut posuere neque in turpis dictum, a placerat neque tempor.
-
-Duis tincidunt nibh et rutrum sagittis. Phasellus laoreet orci vel euismod porta. Aenean nulla urna, pellentesque quis ligula ut, hendrerit consectetur sem. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. In ac hendrerit enim. Maecenas malesuada lacus sit amet magna consectetur tristique. Nam mi lacus, sagittis eu diam et, aliquam dapibus velit. Aenean pretium, lectus vulputate malesuada suscipit, mi neque maximus lacus, a iaculis ligula lacus ac risus. Donec dignissim quam mollis ipsum hendrerit, eget rhoncus est rutrum. Donec et neque non felis sodales malesuada non vitae nunc. In hac habitasse platea dictumst. Integer tincidunt neque non elementum imperdiet.
 
 ## Transposición
 

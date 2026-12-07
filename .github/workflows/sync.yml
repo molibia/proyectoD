@@ -1,7 +1,7 @@
 name: Actualizar contenido desde Google
 
 # Se corre a mano: pestaña Actions → "Actualizar contenido desde Google" → Run workflow.
-# Trae los referentes, el marco teórico y la bibliografía de sus Google Docs, los originales de referentes de REFERENTES/imagenes y las imágenes de ensayos de su carpeta de Drive.
+# Trae la descripción del proyecto, los referentes, el marco teórico, la metodología y la bibliografía de sus Google Docs, los originales de referentes de REFERENTES/imagenes y las imágenes de ensayos de su carpeta de Drive.
 on:
   workflow_dispatch:
 
@@ -39,6 +39,18 @@ jobs:
         shell: bash
         run: python3 scripts/sync_marcoteorico.py | tee marco.txt
 
+      - name: Actualizar descripción del proyecto desde su Doc
+        id: descripcion
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: python3 scripts/sync_descripcion.py | tee descripcion.txt
+
+      - name: Actualizar metodología desde su Doc
+        id: metodologia
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: python3 scripts/sync_metodologia.py | tee metodologia.txt
+
       - name: Actualizar bibliografía desde su Doc
         id: biblio
         if: ${{ !cancelled() }}
@@ -57,14 +69,14 @@ jobs:
         id: commit
         if: ${{ !cancelled() }}
         run: |
-          git add -A contenido/marcoteorico.md contenido/biblio.md contenido/referentes.md contenido/imagenes-pendientes.md imagenes/referentes contenido/ensayos-imagenes.json imagenes/ensayos
+          git add -A contenido/descripcion.md contenido/marcoteorico.md contenido/metodologia.md imagenes/metodologia contenido/biblio.md contenido/referentes.md contenido/imagenes-pendientes.md imagenes/referentes contenido/ensayos-imagenes.json imagenes/ensayos
           if git diff --cached --quiet; then
             echo "cambios=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "contenido: sincronizado desde Google (referentes, marco teórico, bibliografía y ensayos)"
+          git commit -m "contenido: sincronizado desde Google (descripción, referentes, marco teórico, metodología, bibliografía y ensayos)"
           git push
           echo "cambios=si" >> "$GITHUB_OUTPUT"
 
@@ -89,6 +101,14 @@ jobs:
             echo "## Marco teórico (${{ steps.marco.outcome }})"
             echo '```'
             cat marco.txt 2>/dev/null || echo "(el script falló, revisa su paso)"
+            echo '```'
+            echo "## Descripción (${{ steps.descripcion.outcome }})"
+            echo '```'
+            cat descripcion.txt 2>/dev/null || echo "(el script falló, revisa su paso)"
+            echo '```'
+            echo "## Metodología (${{ steps.metodologia.outcome }})"
+            echo '```'
+            cat metodologia.txt 2>/dev/null || echo "(el script falló, revisa su paso)"
             echo '```'
             echo "## Bibliografía (${{ steps.biblio.outcome }})"
             echo '```'

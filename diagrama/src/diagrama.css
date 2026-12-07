@@ -371,3 +371,79 @@ button.burbuja:focus-visible {
 .overlay-panel.overlay-ancho {
   width: min(64rem, 100%);
 }
+
+/* Portada: el diagrama dibujado de fondo y zonas que aparecen al pasar el mouse. */
+#portada {
+  position: fixed;
+  inset: 0;
+  padding: 1rem;
+}
+
+.portada {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.portada-fondo {
+  opacity: 0.75;
+}
+
+.portada-seccion {
+  cursor: pointer;
+  outline: none;
+}
+
+/* el área que se activa: invisible, apenas teñida al pasar el mouse */
+.portada-zona {
+  fill: #d04a38;
+  fill-opacity: 0;
+  transition: fill-opacity 0.2s;
+}
+
+/* el contorno trazado a mano y el nombre: solo aparecen al pasar el mouse */
+.portada-trazo,
+.portada-nombre {
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.portada-trazo {
+  fill: none;
+  stroke: #d04a38;
+  stroke-width: 26px; /* como un plumón sobre el dibujo */
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.portada-nombre {
+  font-family: "Moe Bold", "Moe", sans-serif;
+  font-size: 300px;
+  fill: #d04a38;
+  stroke: #d04a38; /* engruesa la letra: más bold que la Moe Bold sola */
+  stroke-width: 9px;
+  stroke-linejoin: round;
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+}
+
+/* capa de abajo: borde ancho color papel, para que el nombre se lea sobre el dibujo */
+.portada-nombre-fondo {
+  fill: #f0d6a5;
+  stroke: #f0d6a5;
+  stroke-width: 60px;
+}
+
+.portada-seccion:hover .portada-zona,
+.portada-seccion:focus-visible .portada-zona {
+  fill-opacity: 0.07;
+}
+
+.portada-seccion:hover .portada-trazo,
+.portada-seccion:hover .portada-nombre,
+.portada-seccion:focus-visible .portada-trazo,
+.portada-seccion:focus-visible .portada-nombre {
+  opacity: 1;
+}

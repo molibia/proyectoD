@@ -6,8 +6,13 @@ import Marco from "./marco.jsx";
 import Referentes from "./referentes.jsx";
 import Biblio from "./biblio.jsx";
 import Mano from "./mano.jsx";
+import Portada from "./portada.jsx";
 import { nodes, edges } from "./datos.js";
 
+const portada = document.getElementById("portada");
+if (portada) createRoot(portada).render(<Portada archivo={portada.dataset.md} />);
+
+// diagrama de burbujas de la portada anterior (ya no se usa en index.html)
 const inicio = document.getElementById("diagrama");
 if (inicio) createRoot(inicio).render(<Diagrama nodes={nodes} edges={edges} />);
 
