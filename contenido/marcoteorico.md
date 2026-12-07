@@ -56,4 +56,4 @@ Lejos de trazar un línea recta hacia un único origen, la genealogía como mét
 
 ## FRASE BORDE
 
-disputar el tiempo histórico - correr el velo de su infraestructura lineal, coherente, objetiva, racional, causal, neutral, transparente y recta//
+disputar el tiempo histórico: correr el velo de su infraestructura lineal, coherente, objetiva, racional, causal, neutral, transparente y recta //
