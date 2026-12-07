@@ -13,10 +13,12 @@ import ZONAS_V from "./portada-zonas-vertical.json";
 // activa y "trazo" la línea que la rodea, en coordenadas de su dibujo. Las zonas
 // cubren toda la vista sin huecos y el contorno va un poco por dentro.
 //
-// Versión para teléfono (por ahora en index-cel.html, con data-modo="cel"): el
-// dibujo vertical, y como no hay mouse, los contornos se ven siempre (tenues) y
-// sin nombres; el primer toque elige una zona (se enciende, aparece su nombre y
+// En pantallas más altas que anchas va el dibujo vertical. En pantallas sin
+// mouse (teléfonos, tablets), los contornos se ven siempre (tenues) y sin
+// nombres; el primer toque elige una zona (se enciende, aparece su nombre y
 // abajo un enlace para entrar) y el segundo toque en la misma zona entra.
+// index-cel.html (data-modo="cel") fuerza las dos cosas, para probarlo en el
+// computador.
 
 const DIBUJOS = {
   horizontal: {
@@ -35,18 +37,34 @@ const DIBUJOS = {
     ],
   },
   vertical: {
-    fondo: { href: "imagenes/sistemas-de-desorientacion-vertical-test.svg", w: 3656, h: 6026 },
-    vista: "0 0 3656 6026",
+    fondo: { href: "imagenes/sistemas-de-desorientacion-vertical.svg", w: 3051, h: 3523 },
+    vista: "0 0 3051 3523",
     zonas: ZONAS_V,
     secciones: [
-      { zona: "amarillo", nombre: "Proyecto", x: 1500, y: 1000 },
-      { zona: "azul", nombre: "Refe-\nrentes", href: "referentes.html", x: 560, y: 2600, tam: 260 },
-      { zona: "morado", nombre: "Lugar\nepistemológico", href: "marcoteorico.html", x: 2400, y: 3050, tam: 250 },
-      { zona: "verde", nombre: "Modos de hacer", href: "metodologia.html", x: 1450, y: 5250 },
-      { zona: "naranjo", nombre: "Ensayos", href: "ensayos.html", x: 3000, y: 5050, tam: 260 },
+      { zona: "amarillo", nombre: "Proyecto", x: 555, y: 854, tam: 260 },
+      { zona: "azul", nombre: "Referentes", href: "referentes.html", x: 1463, y: 250, tam: 230 },
+      { zona: "morado", nombre: "Lugar\nepistemológico", href: "marcoteorico.html", x: 2065, y: 1179, tam: 240 },
+      { zona: "verde", nombre: "Modos\nde hacer", href: "metodologia.html", x: 444, y: 2600, tam: 230 },
+      { zona: "naranjo", nombre: "Ensayos", href: "ensayos.html", x: 2019, y: 2816, tam: 280 },
     ],
   },
 };
+
+// pantalla más alta que ancha → dibujo vertical
+const ALTA = "(max-aspect-ratio: 1/1)";
+// sin mouse → zonas a la vista y dos toques
+const TACTIL = "(hover: none)";
+
+function useMedia(q) {
+  const [si, setSi] = useState(() => window.matchMedia(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const cambio = () => setSi(m.matches);
+    m.addEventListener("change", cambio);
+    return () => m.removeEventListener("change", cambio);
+  }, [q]);
+  return si;
+}
 
 const sinCorte = (n) => n.replace(/-?\n/g, (c) => (c[0] === "-" ? "" : " "));
 
@@ -102,8 +120,12 @@ export default function Portada({ archivo = "contenido/descripcion.md", cel = fa
   const [abierta, setAbierta] = useState(false);
   const [html, setHtml] = useState("");
   const [elegida, setElegida] = useState(null); // zona elegida con el primer toque
-  const tactil = cel;
-  const d = DIBUJOS[cel ? "vertical" : "horizontal"];
+  const alta = useMedia(ALTA) || cel;
+  const tactil = useMedia(TACTIL) || cel;
+  const d = DIBUJOS[alta ? "vertical" : "horizontal"];
+
+  // al cambiar de dibujo o de modo, nada queda elegido
+  useEffect(() => setElegida(null), [alta, tactil]);
 
   useEffect(() => {
     fetch(archivo)
