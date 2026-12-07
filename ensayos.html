@@ -54,18 +54,73 @@
       max-width: none;
       transform-origin: 0 0;
       transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: zoom-in;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    /* Segundo clic: acercamiento a un cuarto de la imagen; se recorre arrastrando */
+    .ampliada.zoom img { cursor: grab; }
+    .ampliada.zoom.arrastrando img { cursor: grabbing; transition: none; }
+    .ampliada-cerrar {
+      position: fixed;
+      top: 0.75rem;
+      right: 1rem;
+      z-index: 2;
+      padding: 0 0.5rem;
+      font-family: "Moe Bold", "Moe", sans-serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--negro);
+      background: var(--ambar);
+      border: 0;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    .ampliada-cerrar:hover,
+    .ampliada-cerrar:focus-visible { background: var(--negro); color: var(--ambar); outline: none; }
+    /* Mapa: la imagen entera, con un recuadro en la zona que se está viendo */
+    .minimapa {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 2;
+      background: var(--ambar);
+      border: 2px solid var(--negro);
+      border-radius: 0.4rem;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .minimapa[hidden] { display: none; }
+    .ampliada .minimapa img {
+      position: static;
+      display: block;
+      width: 100%;
+      height: 100%;
+      transition: none;
+      cursor: pointer;
+    }
+    .minimapa-vista {
+      position: absolute;
+      border: 2px solid var(--negro);
+      background: rgba(208, 74, 56, 0.15);
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <a class="volver" href="index.html" aria-label="Volver al inicio">←</a>
+  <a class="volver" href="index.html" aria-label="Volver al inicio"><span class="manicula" aria-hidden="true"></span></a>
   <main class="mosaico-main">
     <h1 class="visually-hidden">Ensayos</h1>
     <div class="mosaico" id="mosaico"></div>
   </main>
 
   <div class="ampliada" id="ampliada" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
-    <img alt="">
+    <img class="ampliada-img" alt="">
+    <button type="button" class="ampliada-cerrar" aria-label="Cerrar">×</button>
+    <div class="minimapa" hidden aria-hidden="true">
+      <img alt="">
+      <div class="minimapa-vista"></div>
+    </div>
   </div>
 
   <script>
@@ -242,7 +297,11 @@
 
     // ---- Imagen ampliada: crece desde su lugar en el mosaico ----
     const capa = document.getElementById("ampliada");
-    const grande = capa.querySelector("img");
+    const grande = capa.querySelector(".ampliada-img");
+    const botonCerrar = capa.querySelector(".ampliada-cerrar");
+    const mapa = capa.querySelector(".minimapa");
+    const mapaImg = mapa.querySelector("img");
+    const mapaVista = mapa.querySelector(".minimapa-vista");
     let actual = -1;
 
     function destino(im) {
@@ -278,6 +337,7 @@
 
     function cerrar() {
       if (actual < 0) return;
+      salirZoom(false);
       const i = actual;
       actual = -1;
       const d = destino(imagenes[i]);
@@ -296,6 +356,7 @@
     // Flechas del teclado: pasar a la imagen anterior / siguiente (da la vuelta).
     function cambiar(paso) {
       if (actual < 0) return;
+      salirZoom(false);
       botones[actual].style.visibility = "";
       const i = (actual + paso + imagenes.length) % imagenes.length;
       actual = i;
@@ -313,7 +374,141 @@
       botones[i].style.visibility = "hidden";
     }
 
-    capa.addEventListener("click", cerrar);
+    // ---- Zoom (segundo clic) ----
+    // Se ve un cuarto de la imagen (el doble de grande), centrado donde se hizo
+    // clic. Se recorre arrastrando o con la rueda; el mapa de abajo a la
+    // derecha muestra la zona. Otro clic cierra todo.
+    const ZOOM = 2;
+    let zoom = null; // { x, y }: desplazamiento de la imagen, en px de pantalla
+
+    // Limita el desplazamiento para que la imagen no deje bordes vacíos
+    // (si es más chica que la pantalla en un eje, queda centrada en ese eje).
+    function limitar(d, x, y) {
+      const w = d.width * ZOOM, h = d.height * ZOOM;
+      const ajustar = (v, base, tam, pantalla) =>
+        tam <= pantalla ? (pantalla - tam) / 2 - base : Math.min(-base, Math.max(pantalla - tam - base, v));
+      return { x: ajustar(x, d.left, w, innerWidth), y: ajustar(y, d.top, h, innerHeight) };
+    }
+
+    function aplicarZoom() {
+      const d = destino(imagenes[actual]);
+      zoom = limitar(d, zoom.x, zoom.y);
+      grande.style.transform = `translate(${zoom.x}px, ${zoom.y}px) scale(${ZOOM})`;
+      // recuadro del mapa: qué parte de la imagen está en pantalla (0..1)
+      const w = d.width * ZOOM, h = d.height * ZOOM;
+      const x0 = Math.max(0, -(d.left + zoom.x) / w), y0 = Math.max(0, -(d.top + zoom.y) / h);
+      const x1 = Math.min(1, (innerWidth - d.left - zoom.x) / w), y1 = Math.min(1, (innerHeight - d.top - zoom.y) / h);
+      Object.assign(mapaVista.style, {
+        left: x0 * 100 + "%", top: y0 * 100 + "%",
+        width: (x1 - x0) * 100 + "%", height: (y1 - y0) * 100 + "%",
+      });
+    }
+
+    // Centra en la pantalla el punto (u, v) de la imagen (fracciones 0..1).
+    function centrarEn(u, v) {
+      const d = destino(imagenes[actual]);
+      zoom = {
+        x: innerWidth / 2 - d.left - u * d.width * ZOOM,
+        y: innerHeight / 2 - d.top - v * d.height * ZOOM,
+      };
+      aplicarZoom();
+    }
+
+    function entrarZoom(e) {
+      const im = imagenes[actual];
+      const r = grande.getBoundingClientRect();
+      const u = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const v = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      // mapa: como mucho 170 px por lado, con la proporción de la imagen
+      const lado = Math.min(170, innerWidth * 0.3);
+      const esc = lado / Math.max(im.w, im.h);
+      Object.assign(mapa.style, { width: im.w * esc + "px", height: im.h * esc + "px" });
+      mapaImg.src = im.mini;
+      mapa.hidden = false;
+      capa.classList.add("zoom");
+      grande.style.transition = "";
+      centrarEn(u, v);
+    }
+
+    function salirZoom(animar = true) {
+      if (!zoom) return;
+      zoom = null;
+      capa.classList.remove("zoom", "arrastrando");
+      mapa.hidden = true;
+      if (!animar) grande.style.transition = "none";
+      grande.style.transform = "none";
+    }
+
+    // Arrastrar para recorrer (mouse o dedo). Si se movió, el clic no cuenta.
+    let arrastre = null, seMovio = false;
+    grande.addEventListener("pointerdown", (e) => {
+      seMovio = false;
+      if (!zoom) return;
+      arrastre = { x: e.clientX, y: e.clientY, zx: zoom.x, zy: zoom.y };
+      grande.setPointerCapture(e.pointerId);
+    });
+    grande.addEventListener("pointermove", (e) => {
+      if (!arrastre) return;
+      const dx = e.clientX - arrastre.x, dy = e.clientY - arrastre.y;
+      if (!seMovio && Math.hypot(dx, dy) < 5) return;
+      seMovio = true;
+      capa.classList.add("arrastrando");
+      zoom = { x: arrastre.zx + dx, y: arrastre.zy + dy };
+      aplicarZoom();
+    });
+    const soltar = () => { arrastre = null; capa.classList.remove("arrastrando"); };
+    grande.addEventListener("pointerup", soltar);
+    grande.addEventListener("pointercancel", soltar);
+    grande.style.touchAction = "none";
+
+    // Rueda o trackpad: recorrer la imagen acercada.
+    capa.addEventListener("wheel", (e) => {
+      if (!zoom) return;
+      e.preventDefault();
+      capa.classList.add("arrastrando"); // sin animación
+      zoom = { x: zoom.x - e.deltaX, y: zoom.y - e.deltaY };
+      aplicarZoom();
+      clearTimeout(capa.ruedaFin);
+      capa.ruedaFin = setTimeout(() => capa.classList.remove("arrastrando"), 120);
+    }, { passive: false });
+
+    // Mapa: clic para ir a esa zona; arrastrando, la vista sigue al puntero.
+    let enMapa = false;
+    const irAlMapa = (e) => {
+      const r = mapa.getBoundingClientRect();
+      centrarEn(
+        Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)),
+        Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)),
+      );
+    };
+    mapa.addEventListener("pointerdown", (e) => {
+      if (!zoom) return;
+      e.preventDefault(); // que no arrastre la miniatura como imagen
+      enMapa = true;
+      mapa.setPointerCapture(e.pointerId);
+      capa.classList.add("arrastrando"); // sin animación: sigue al puntero
+      irAlMapa(e);
+    });
+    mapa.addEventListener("pointermove", (e) => { if (enMapa) irAlMapa(e); });
+    const soltarMapa = () => { enMapa = false; capa.classList.remove("arrastrando"); };
+    mapa.addEventListener("pointerup", soltarMapa);
+    mapa.addEventListener("pointercancel", soltarMapa);
+    mapa.addEventListener("click", (e) => e.stopPropagation());
+    mapa.style.touchAction = "none";
+
+    botonCerrar.addEventListener("click", (e) => { e.stopPropagation(); cerrar(); });
+
+    // Clics: sobre la imagen ampliada, acercar; con zoom, volver a la imagen
+    // sin zoom. Fuera de la imagen (sin zoom), cerrar como antes.
+    capa.addEventListener("click", (e) => {
+      if (seMovio) { seMovio = false; return; }
+      if (zoom) salirZoom();
+      else if (e.target === grande) entrarZoom(e);
+      else cerrar();
+    });
+
+    addEventListener("resize", () => { if (zoom) aplicarZoom(); });
+
     addEventListener("keydown", (e) => {
       if (e.key === "Escape") cerrar();
       else if (actual >= 0 && e.key === "ArrowRight") { e.preventDefault(); cambiar(1); }

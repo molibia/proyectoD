@@ -118,7 +118,7 @@ footer {
   white-space: nowrap;
 }
 
-/* Flecha para volver al inicio, arriba a la izquierda. */
+/* Manícula para volver al inicio, arriba a la izquierda. */
 .volver {
   position: fixed;
   top: 0.75rem;
@@ -129,19 +129,31 @@ footer {
   font-size: 2.75rem;
   line-height: 1;
   color: #d04a38;
-  background: #f0d6a5;
-  border-radius: 0.5rem;
+  background: transparent;
   text-decoration: none;
+  transition: transform 0.15s;
 }
 
+/* al pasar el mouse, la mano se adelanta un poco hacia donde apunta */
 .volver:hover {
-  background: #d04a38;
-  color: #f0d6a5;
+  transform: translateX(-0.3rem);
+}
+
+/* La manícula (imagenes/manicula.svg) se usa como máscara: se pinta con el
+   color del texto, así cambia junto con él al pasar el mouse. */
+.volver .manicula {
+  display: block;
+  width: 4.8rem;
+  height: 4.125rem;
+  margin: 0.15rem 0;
+  background: currentColor;
+  -webkit-mask: url("imagenes/manicula.svg") center / contain no-repeat;
+  mask: url("imagenes/manicula.svg") center / contain no-repeat;
 }
 
 /* Deja espacio para la flecha en las páginas de texto. */
 .volver ~ main:not(.diagrama-main):not(.referentes-main) {
-  padding-top: 4.5rem;
+  padding-top: 5.75rem;
 }
 
 /* Bibliografía: los enlaces largos se cortan para no desbordar en celular. */
