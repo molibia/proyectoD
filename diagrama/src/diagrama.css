@@ -383,6 +383,7 @@ button.burbuja:focus-visible {
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible; /* la zona de ensayos sigue más allá del dibujo, hasta la esquina */
 }
 
 .portada-fondo {
@@ -436,14 +437,38 @@ button.burbuja:focus-visible {
   stroke-width: 60px;
 }
 
-.portada-seccion:hover .portada-zona,
-.portada-seccion:focus-visible .portada-zona {
+/* con mouse: aparecen al pasar por encima (solo donde hay hover de verdad,
+   para que en un teléfono no quede "pegado" después de tocar) */
+@media (hover: hover) {
+  .portada-seccion:hover .portada-zona {
+    fill-opacity: 0.07;
+  }
+
+  .portada-seccion:hover .portada-trazo,
+  .portada-seccion:hover .portada-nombre {
+    opacity: 1;
+  }
+}
+
+.portada-seccion:focus-visible .portada-zona,
+.portada-seccion.elegida .portada-zona {
   fill-opacity: 0.07;
 }
 
-.portada-seccion:hover .portada-trazo,
-.portada-seccion:hover .portada-nombre,
 .portada-seccion:focus-visible .portada-trazo,
-.portada-seccion:focus-visible .portada-nombre {
+.portada-seccion:focus-visible .portada-nombre,
+.portada-seccion.elegida .portada-trazo,
+.portada-seccion.elegida .portada-nombre {
   opacity: 1;
 }
+
+/* pantallas táctiles: los contornos se ven siempre, tenues y sin nombre; al
+   elegir una zona, las demás se apagan un poco más */
+.portada.tactil .portada-seccion:not(.elegida) .portada-trazo {
+  opacity: 0.4;
+}
+
+.portada.tactil.con-elegida .portada-seccion:not(.elegida) .portada-trazo {
+  opacity: 0.2;
+}
+

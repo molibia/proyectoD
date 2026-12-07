@@ -10,7 +10,7 @@ import Portada from "./portada.jsx";
 import { nodes, edges } from "./datos.js";
 
 const portada = document.getElementById("portada");
-if (portada) createRoot(portada).render(<Portada archivo={portada.dataset.md} />);
+if (portada) createRoot(portada).render(<Portada archivo={portada.dataset.md} cel={portada.dataset.modo === "cel"} />);
 
 // diagrama de burbujas de la portada anterior (ya no se usa en index.html)
 const inicio = document.getElementById("diagrama");

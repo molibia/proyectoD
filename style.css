@@ -170,9 +170,9 @@ footer {
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   font-family: "Moe Bold", "Moe", sans-serif;
-  font-size: 2rem;
+  font-size: 1.5rem;
   line-height: 1;
   color: #d04a38;
   text-decoration: none;
@@ -181,8 +181,8 @@ footer {
 
 .ir-biblio .manicula {
   display: block;
-  width: 4.8rem;
-  height: 4.125rem;
+  width: 3.6rem;
+  height: 3.1rem;
   background: currentColor;
   -webkit-mask: url("imagenes/manicula.svg") center / contain no-repeat;
   mask: url("imagenes/manicula.svg") center / contain no-repeat;
@@ -192,4 +192,55 @@ footer {
 /* al pasar el mouse, avanza un poco hacia donde apunta */
 .ir-biblio:hover {
   transform: translateX(0.3rem);
+}
+
+/* versión para teléfono (index-cel.html): la bibliografía más chica */
+.cel .ir-biblio {
+  font-size: 1.15rem;
+  gap: 0.3rem;
+}
+
+.cel .ir-biblio .manicula {
+  width: 2.6rem;
+  height: 2.25rem;
+}
+
+/* portada en pantallas táctiles: enlace para entrar a la zona elegida con el primer toque */
+.portada-ir {
+  position: fixed;
+  left: 1rem;
+  bottom: 0.75rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: calc(100% - 11rem); /* deja lugar a la bibliografía */
+  padding: 0.35rem 0.8rem 0.35rem 0.5rem;
+  border: 2px solid #d04a38;
+  border-radius: 999px;
+  background: #f0d6a5;
+  color: #d04a38;
+  font-family: "Moe Bold", "Moe", sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+  animation: portada-ir-entra 0.2s ease-out;
+}
+
+.portada-ir .manicula {
+  flex: none;
+  width: 2.6rem;
+  height: 2.25rem;
+  background: currentColor;
+  -webkit-mask: url("imagenes/manicula.svg") center / contain no-repeat;
+  mask: url("imagenes/manicula.svg") center / contain no-repeat;
+  transform: scaleX(-1);
+}
+
+@keyframes portada-ir-entra {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
 }
