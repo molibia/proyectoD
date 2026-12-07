@@ -151,6 +151,30 @@ footer {
   mask: url("imagenes/manicula.svg") center / contain no-repeat;
 }
 
+/* Referentes en mosaico: la mano va centrada en la primera celda (y se achica
+   si la celda es más chica que ella); "(DIAGRAMANCIA)" centrado en las dos
+   últimas. Las columnas y filas las pone el mosaico. */
+.con-mosaico .volver {
+  top: calc(50vh / var(--mosaico-filas));
+  left: calc(50vw / var(--mosaico-cols));
+  padding: 0;
+  translate: -50% -50%;
+}
+
+.con-mosaico .volver .manicula {
+  width: min(4.8rem, calc(85vw / var(--mosaico-cols)));
+  height: min(4.125rem, calc(80vh / var(--mosaico-filas)));
+  margin: 0;
+}
+
+.con-mosaico .cambiar-vista {
+  right: calc(100vw / var(--mosaico-cols));
+  bottom: calc(50vh / var(--mosaico-filas));
+  translate: 50% 50%;
+  font-size: min(1.75rem, calc(200vw / var(--mosaico-cols) / 9));
+  white-space: nowrap;
+}
+
 /* Deja espacio para la flecha en las páginas de texto. */
 .volver ~ main:not(.diagrama-main):not(.referentes-main) {
   padding-top: 5.75rem;

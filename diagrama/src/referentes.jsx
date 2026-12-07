@@ -112,21 +112,73 @@ function Gif({ items, onAbrir, pausado }) {
   );
 }
 
-// Modo mosaico: todas las imágenes a la vez, llenando la pantalla sin scroll.
-// Arriba a la izquierda queda un hueco para la manícula de volver: una celda,
-// o las que hagan falta si las celdas son más chicas que la mano (pantallas angostas).
-const HUECO = { w: 100, h: 90 }; // px que ocupa la manícula con su margen
+// Modo mosaico: todas las imágenes a la vez, llenando la pantalla sin scroll y
+// sin celdas vacías. Se calcula al cargar, con los referentes que haya en el
+// .md, así que se reacomoda solo cuando el .md cambia.
+// Quedan dos espacios libres: arriba a la izquierda una celda para la manícula
+// de volver, y abajo a la derecha dos para el enlace "(DIAGRAMANCIA)".
+// Si sobran celdas, algunas imágenes ocupan dos de ancho.
+
+// Ubica cada imagen en la grilla (fila por fila, saltando los espacios libres)
+// y decide cuáles van de dos de ancho para que no quede ninguna celda vacía.
+function acomodar(n, cols, filas, volver, diag) {
+  const libre = Array.from({ length: filas }, () => Array(cols).fill(true));
+  const reservar = (c0, f0, c, f) => {
+    for (let y = f0; y < f0 + f; y++) for (let x = c0; x < c0 + c; x++) if (libre[y]) libre[y][x] = false;
+  };
+  reservar(0, 0, volver.c, volver.f);
+  reservar(cols - diag.c, filas - diag.f, diag.c, diag.f);
+  let extra = Math.max(0, libre.flat().filter(Boolean).length - n); // cuántas van de dos de ancho
+  const total = extra;
+  const cada = extra ? n / extra : Infinity; // repartidas a lo largo del mosaico
+  const lugares = [];
+  let quiere = 0; // anchas que ya tocaba poner y no han cabido
+  let tocadas = 0;
+  for (let y = 0; y < filas; y++) {
+    for (let x = 0; x < cols; x++) {
+      if (!libre[y][x] || lugares.length >= n) continue;
+      const i = lugares.length;
+      if (tocadas < total && i >= (tocadas + 0.5) * cada) {
+        quiere++;
+        tocadas++;
+      }
+      const cabe = x + 1 < cols && libre[y][x + 1];
+      const quedan = n - i; // imágenes por ubicar, contando esta
+      const apurado = extra >= quedan - cols; // al final ya no hay margen: ensanchar donde se pueda
+      if (extra && cabe && (quiere > 0 || apurado)) {
+        lugares.push({ gridColumn: `${x + 1} / span 2`, gridRow: `${y + 1}` });
+        libre[y][x + 1] = false;
+        extra--;
+        if (quiere > 0) quiere--;
+      } else {
+        lugares.push({ gridColumn: `${x + 1}`, gridRow: `${y + 1}` });
+      }
+      libre[y][x] = false;
+    }
+  }
+  return lugares;
+}
+
+// La mano ocupa siempre una celda (arriba a la izquierda) y "(DIAGRAMANCIA)"
+// las dos últimas (abajo a la derecha). Las dos se centran en su espacio con
+// CSS, a partir de las columnas y filas (variables --mosaico-cols y --mosaico-filas).
+const VOLVER = { c: 1, f: 1 };
+const DIAG = { c: 2, f: 1 };
+
 function Mosaico({ items, onAbrir }) {
   const { w, h } = useTamanoVentana();
-  let g = grilla(items.length + 1, w, h), hueco = { c: 1, f: 1 };
-  for (let k = 0; k < 3; k++) {
-    const c = Math.min(g.cols, Math.ceil(HUECO.w / (w / g.cols)));
-    const f = Math.min(g.filas, Math.ceil(HUECO.h / (h / g.filas)));
-    if (c === hueco.c && f === hueco.f) break;
-    hueco = { c, f };
-    g = grilla(items.length + c * f, w, h);
-  }
-  const { cols, filas } = g;
+  const { cols, filas } = grilla(items.length + 3, w, h);
+  const volver = VOLVER, diag = DIAG;
+
+  useEffect(() => {
+    const b = document.body;
+    b.classList.add("con-mosaico");
+    b.style.setProperty("--mosaico-cols", cols);
+    b.style.setProperty("--mosaico-filas", filas);
+    return () => b.classList.remove("con-mosaico");
+  }, [cols, filas]);
+
+  const lugares = acomodar(items.length, cols, filas, volver, diag);
   return (
     <div
       className="referentes-mosaico"
@@ -136,16 +188,25 @@ function Mosaico({ items, onAbrir }) {
       }}
     >
       <div
-        className="referentes-mosaico-volver"
+        className="referentes-mosaico-libre"
         aria-hidden="true"
-        style={{ gridColumn: `span ${hueco.c}`, gridRow: `span ${hueco.f}` }}
+        style={{ gridColumn: `1 / span ${volver.c}`, gridRow: `1 / span ${volver.f}` }}
       />
-      {items.map((it) => (
+      <div
+        className="referentes-mosaico-libre"
+        aria-hidden="true"
+        style={{
+          gridColumn: `${cols - diag.c + 1} / span ${diag.c}`,
+          gridRow: `${filas - diag.f + 1} / span ${diag.f}`,
+        }}
+      />
+      {items.map((it, i) => (
         <button
           key={it.src}
           type="button"
           onClick={() => onAbrir(it)}
           aria-label={"Ver referente: " + it.titulo}
+          style={lugares[i]}
         >
           <img src={it.src} alt={it.alt} loading="eager" />
         </button>
