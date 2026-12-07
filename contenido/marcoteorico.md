@@ -16,11 +16,13 @@ En ese lugar del cuestionamiento de la realidad, donde aparece la desorientació
 
 Si Coyolxauhqui cayó por la montaña desmembrada y sin cabeza, diagramar insistentemente como una manifestación de esta imperativa, podría ser una de las formas de imaginar a Coyolxauhqui ni muerta ni decapitada, sino con los ojos bien abiertos. Producir una economía distinta de descripción dirá Cristina Rivera Garza.
 
-## Desorientación
+## Des~orientación
 
 Para Sara Ahmed (2018, 2019), la desorientación sería parte de las experiencias vitales que empujan al cuerpo fuera de las líneas rectas. Esto último podría ser confuso y angustiante, pero carga también la posibilidad de mirar un poquito más allá de lo orientador, es decir, de lo asumido y normado. No creo, como dice Ahmed, que la desorientación sea radical, no es sostenible y guarda el peligro de hacer de este estado la nueva normalidad u orientación. Lo que sí permite es no perder de vista las cosas, y con esto se habilita un espacio fértil desde donde empezar a maniobrar.
 
 En Fenomenología Queer (2019), Ahmed se sirve de la fenomenología como la experiencia del mundo de las personas y las cosas para hablar sobre la normatividad como un modo de “orientarnos” en el mundo. Ante lo cual ingresa la desorientación como la puesta en jaque de la normatividad y una especie de desencajamiento de los espacios y objetos cotidianos para nombrarlos como queer. De este modo “las cosas se vuelven queer precisamente por cómo los cuerpos son tocados por los objetos, o por «algo» que acontece, donde lo que está «allá» también está «aquí dentro», o incluso «en» lo que yo estoy” (p. 223). De este modo, y de manera muy somera, la des~orientación sería ese: “«devenir oblicuo» del mundo, un devenir que es a la vez interior y exterior, como realidad, o como aquello que le da a la realidad un nuevo ángulo. Si la extrañeza está en el objeto o en el cuerpo que está junto al objeto es una cuestión crucial. Primero parece que es el narrador el que está desorientado, que las «cosas» se han «desplazado» porque él se está desplazando o está «perdiendo la cabeza»” (ibid).
+
+La idea de des~orientación es un préstamo de esta autora. Para esta investigación tomé la decisión de intervenir la palabra separando orientación de su prefijo des, a través de una virgulilla fundada en una doble implicancia: por un lado, separar y unir simultáneamente por un signo que insiste en la oblicuidad, además de ser el signo que transforma tanto grafema como fonema de la N hacia un nuevo sonido líquido y particular. Por otro lado, me interesa el espacio que genera entre la palabra como una metáfora de hacerle un pequeño arañazo a la historia como un umbral para hacerse un huequito desde donde vivir.
 
 ## Ficción especulativa
 
