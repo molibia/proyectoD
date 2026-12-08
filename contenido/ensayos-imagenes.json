@@ -64,6 +64,14 @@
   "grande": "imagenes/ensayos/grande/diagrama-portada.webp"
  },
  {
+  "id": "1SKm1nGJrNypmCJxus9NCi22Ov3pXAy90",
+  "nombre": "diagramavertical.png",
+  "mini": "imagenes/ensayos/mini/diagramavertical.webp",
+  "w": 542,
+  "h": 700,
+  "grande": "imagenes/ensayos/grande/diagramavertical.webp"
+ },
+ {
   "id": "1wqH3MV-vQwycbX2QQJURouJT6_5ge8e4",
   "nombre": "jose.jpeg",
   "mini": "imagenes/ensayos/mini/jose.webp",
@@ -86,6 +94,14 @@
   "w": 700,
   "h": 394,
   "grande": "imagenes/ensayos/grande/mesa2.webp"
+ },
+ {
+  "id": "1L8Wfude1PTUy_Y86s1oX7ZRLYKi3z0dz",
+  "nombre": "portada.jpg",
+  "mini": "imagenes/ensayos/mini/portada.webp",
+  "w": 700,
+  "h": 547,
+  "grande": "imagenes/ensayos/grande/portada.webp"
  },
  {
   "id": "1HzHcFxBLriXzVkbDHFc8VwQiRrlI_tf_",
