@@ -9,7 +9,7 @@ Las correcciones se hacen en el Doc. Una entrada por párrafo.
 
 # Bibliografía
 
-Af Klint, H. (1972). *Sin título.* [Dibujo]. <https://www.sophiainstitute.us/blog/spiritual-sparks-helped-inspire-the-radical-and-visionary-art-of-hilma-af-klint>
+Ahmed, S. (2018). Fragilidad queer (M. Cantero Sánchez, Trad.). 452ºF. Revista de Teoría de la Literatura y Literatura Comparada, (18), 196–209. <https://revistes.ub.edu/index.php/452f/article/view/21433>
 
 Ahmed, S. (2019). *Fenomenología queer: Orientaciones, objetos, otros*. Edicions Bellaterra.
 
@@ -17,17 +17,11 @@ Anzaldúa, G. (2021, 20 de septiembre). *Gestos del cuerpo, escribiendo para ide
 
 Azoulay, A. (2017). *Archive*. Nueva York, Political Concepts.
 
-Bahr, A. (1936). *Cubism and Abstract Art* [Litografía]. Obtenido desde: <https://juantxocruz.com/graphics-diagrama-del-arte-abstracto/>
-
 Braidotti, R. (2006). *Transposiciones.* Editor digital: Titivillus.
 
 Castillo, Alejandra (2011): *Nudos Feministas: Política, filosofía, democracia*. Santiago: Editorial Palinodia.
 
 Contreras, M.J. (2013). La práctica como investigación: nuevas metodologías para la academia latinoamericana. *Poiesis,* (n. 21-22), p. 71-86.
-
-Deleuze, G. (1996). *Crítica y Clínica.* Editorial Anagrama.
-
-Deleuze, G. (2007). *Pintura. El concepto de diagrama.* Editorial Cactus.
 
 Didi-Huberman, G. (2010). *Atlas: ¿cómo llevar el mundo a cuestas?* Museo Nacional Centro de Arte Reina Sofía.
 
@@ -45,8 +39,6 @@ Eisenman, P. (1999). Diagram: An original scene of writing. En *Diagram diaries*
 
 flores, v. (2021). *Romper el corazón del mundo: Modos fugitivos de hacer teoría* [Prólogo de Marie Bardet]. Continta Me Tienes.
 
-Fundación Juan March. (2014). *Una genealogía del arte: Pintura, escultura y dibujo* [Catálogo de la exposición]. Fundación Juan March.
-
 Gama Barbosa, L. E. (2021). El método hermenéutico de Hans-Georg Gadamer. *Escritos*, 29(62), 17-32.
 
 Haraway, D. (1995). *Ciencia, cyborgs y mujeres: La invención de la naturaleza.* Madrid, Ediciones Cátedra.
@@ -61,11 +53,7 @@ Haraway, D. J. (2016). *Staying with the trouble: Making kin in the Chthulucene*
 
 Haudricourt, A., & Bardet, M. (2019). *El cultivo de los gestos: Entre plantas, animales y humanos / Hacer mundos con gestos.* Editorial Cactus.
 
-Higgins, D. (1966). Intermedia. *Something Else Newsletter*.
-
 Higgins, D. (2018). *Intermedia, Fluxus and the Something Else press: Selected writings by Dick Higgins* (S. Clay y K. Friedman, Eds.). Siglio.
-
-Hirschhorn, T. (s.f.). Maps & Schemas. <https://www.thomashirschhorn.com/maps-schemas/>
 
 Kirkwood, J. (1987). *Tejiendo Rebeldías*. CEM. La Morada.
 

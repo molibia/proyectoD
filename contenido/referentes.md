@@ -706,3 +706,11 @@ Mueller, K. (2014). *Language to cover a page*. Motto Books.
 How to be lucky, River (2026)
 
 River. [@river_wip]. (2026, 30 de septiembre). *HOW TO BE LUCKY. Luck refuses to be predictable*.Instagram. [instagram.com](https://www.instagram.com/p/Dd7LqvyPgbY/)
+
+## Yo - Tú
+
+![Yo - Tú](../imagenes/referentes/ricardobauman.png)
+
+Yo - Tú, Ricardo Basbaum (2004)
+
+Basbaum, R., & Carrilho, U. (2022, 8 de abril). Construirse a uno mismo en colectivo: Ricardo Basbaum en conversación con Ulisses Carrilho (J. Montoya, Trad.). LA ESCUELA___. [laescuela.art](https://laescuela.art/es/campus/library/conversaciones/construirse-uno-mismo-en-colectivo)
