@@ -242,10 +242,20 @@ export default function Referentes({ modo = "gif" }) {
   }, [modo]);
 
   useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && setAbierto(null);
+    const onKey = (e) => {
+      if (e.key === "Escape") return setAbierto(null);
+      // mosaico: con una tarjeta abierta, las flechas pasan a la anterior /
+      // siguiente (da la vuelta). No se anuncia en la página.
+      if (modo !== "mosaico" || !abierto || !items?.length) return;
+      const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!paso) return;
+      e.preventDefault();
+      const i = items.indexOf(abierto);
+      setAbierto(items[(i + paso + items.length) % items.length]);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [modo, items, abierto]);
 
   if (!items)
     return (

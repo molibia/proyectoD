@@ -60,6 +60,10 @@
     }
     /* Segundo clic: acercamiento a un cuarto de la imagen; se recorre arrastrando */
     .ampliada.zoom img { cursor: grab; }
+    /* Táctil: sin zoom propio ni mapa; se acerca con dos dedos */
+    @media (hover: none) {
+      .ampliada img, .ampliada.zoom img { cursor: default; }
+    }
     .ampliada.zoom.arrastrando img { cursor: grabbing; transition: none; }
     .ampliada-cerrar {
       position: fixed;
@@ -379,6 +383,8 @@
     // clic. Se recorre arrastrando o con la rueda; el mapa de abajo a la
     // derecha muestra la zona. Otro clic cierra todo.
     const ZOOM = 2;
+    // En pantallas táctiles no hay zoom propio ni mapa: se acerca con dos dedos.
+    const tactil = matchMedia("(hover: none)");
     let zoom = null; // { x, y }: desplazamiento de la imagen, en px de pantalla
 
     // Limita el desplazamiento para que la imagen no deje bordes vacíos
@@ -459,7 +465,9 @@
     const soltar = () => { arrastre = null; capa.classList.remove("arrastrando"); };
     grande.addEventListener("pointerup", soltar);
     grande.addEventListener("pointercancel", soltar);
-    grande.style.touchAction = "none";
+    const ajustarToque = () => { grande.style.touchAction = tactil.matches ? "" : "none"; };
+    ajustarToque();
+    tactil.addEventListener("change", () => { salirZoom(false); ajustarToque(); });
 
     // Rueda o trackpad: recorrer la imagen acercada.
     capa.addEventListener("wheel", (e) => {
@@ -503,7 +511,7 @@
     capa.addEventListener("click", (e) => {
       if (seMovio) { seMovio = false; return; }
       if (zoom) salirZoom();
-      else if (e.target === grande) entrarZoom(e);
+      else if (e.target === grande) { if (!tactil.matches) entrarZoom(e); }
       else cerrar();
     });
 

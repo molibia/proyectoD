@@ -116,9 +116,10 @@ function Zona({ s, zonas, elegida, onToque }) {
   );
 }
 
-export default function Portada({ archivo = "contenido/descripcion.md", cel = false }) {
-  const [abierta, setAbierta] = useState(false);
+export default function Portada({ archivo = "contenido/descripcion.md", about = "contenido/about.md", cel = false }) {
+  const [abierta, setAbierta] = useState(false); // false, "proyecto" o "about"
   const [html, setHtml] = useState("");
+  const [htmlAbout, setHtmlAbout] = useState("");
   const [elegida, setElegida] = useState(null); // zona elegida con el primer toque
   const alta = useMedia(ALTA) || cel;
   const tactil = useMedia(TACTIL) || cel;
@@ -134,6 +135,14 @@ export default function Portada({ archivo = "contenido/descripcion.md", cel = fa
       .catch(() => setHtml(""));
   }, [archivo]);
 
+  // el Doc "about" usa saltos de línea simples: se respetan (breaks)
+  useEffect(() => {
+    fetch(about)
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((t) => setHtmlAbout(marked.parse(t, { breaks: true })))
+      .catch(() => setHtmlAbout(""));
+  }, [about]);
+
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") {
@@ -147,7 +156,7 @@ export default function Portada({ archivo = "contenido/descripcion.md", cel = fa
 
   const entrar = (s) => {
     if (s.href) window.location.href = s.href;
-    else setAbierta(true);
+    else setAbierta("proyecto");
   };
 
   const onToque = (e, s, teclado = false) => {
@@ -157,7 +166,7 @@ export default function Portada({ archivo = "contenido/descripcion.md", cel = fa
       setElegida(s.zona);
       return;
     }
-    if (!s.href) setAbierta(true); // los enlaces siguen solos
+    if (!s.href) setAbierta("proyecto"); // los enlaces siguen solos
   };
 
   const sec = d.secciones.find((s) => s.zona === elegida);
@@ -182,19 +191,22 @@ export default function Portada({ archivo = "contenido/descripcion.md", cel = fa
           {sinCorte(sec.nombre)}
         </button>
       )}
+      <button type="button" className="ir-about" aria-label="Acerca de esta web" onClick={() => setAbierta("about")}>
+        ¿?
+      </button>
       {abierta && (
         <div className="overlay" onClick={() => setAbierta(false)}>
           <article
-            className="overlay-panel overlay-ancho"
+            className={"overlay-panel" + (abierta === "about" ? " overlay-about" : " overlay-ancho")}
             role="dialog"
             aria-modal="true"
-            aria-label="Proyecto"
+            aria-label={abierta === "about" ? "Acerca de" : "Proyecto"}
             onClick={(e) => e.stopPropagation()}
           >
             <button type="button" className="overlay-cerrar" aria-label="Cerrar" onClick={() => setAbierta(false)}>
               ×
             </button>
-            <div dangerouslySetInnerHTML={{ __html: html }} />
+            <div dangerouslySetInnerHTML={{ __html: abierta === "about" ? htmlAbout : html }} />
           </article>
         </div>
       )}

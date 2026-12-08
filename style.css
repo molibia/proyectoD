@@ -241,16 +241,59 @@ footer {
   }
 }
 
+/* portada: signos de interrogación (¿?) abajo a la izquierda, abre la tarjeta "about" */
+@font-face {
+  font-family: "Moe Bold Original";
+  src: url("typos/moe-bold.otf") format("opentype");
+  font-display: swap;
+}
+
+.ir-about {
+  position: fixed;
+  left: 1rem;
+  bottom: 0.75rem;
+  z-index: 5;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d04a38;
+  font-family: "Moe Bold Original", "Moe Bold", sans-serif;
+  font-size: 3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.ir-about:hover,
+.ir-about:focus-visible {
+  transform: scale(1.15);
+  outline: none;
+}
+
+.cel .ir-about {
+  font-size: 2.2rem;
+}
+
+@media (hover: none), (max-aspect-ratio: 1/1) {
+  .ir-about {
+    font-size: 2.2rem;
+  }
+}
+
+.overlay-about {
+  width: min(28rem, 100%);
+}
+
 /* portada en pantallas táctiles: enlace para entrar a la zona elegida con el primer toque */
 .portada-ir {
   position: fixed;
-  left: 1rem;
+  left: 3rem; /* deja lugar al signo de interrogación */
   bottom: 0.75rem;
   z-index: 5;
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  max-width: calc(100% - 11rem); /* deja lugar a la bibliografía */
+  max-width: calc(100% - 13rem); /* deja lugar a la bibliografía y al "?" */
   padding: 0.35rem 0.8rem 0.35rem 0.5rem;
   border: 2px solid #d04a38;
   border-radius: 999px;
