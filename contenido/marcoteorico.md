@@ -44,7 +44,7 @@ Extrapolo esta concepción y acciones hacia la creación y ejercicio de la imagi
 
 ## Acción micropolítica
 
-Actuar de manera micropolítica a partir de la relación con otrxs activar subjetividades e intervenir en la cartografía del presente donde se disputan las fuerzas. Suely Rolnik en sus sugerencias para descolonizar el inconsciente recomienda “practicar el pensamiento en su plena función: indisociablemente ética, estética, política, crítica y clínica. Es decir, re-imaginar el mundo en cada gesto, palabra, relación con el otro (humano y no humano), modo de existir - siempre que la vida así lo exija-” (2019, p. 177).
+Actuar de manera micropolítica a partir de la relación con otrxs para activar subjetividades e intervenir en la cartografía del presente donde se disputan las fuerzas. Suely Rolnik en sus sugerencias para descolonizar el inconsciente recomienda “practicar el pensamiento en su plena función: indisociablemente ética, estética, política, crítica y clínica. Es decir, re-imaginar el mundo en cada gesto, palabra, relación con el otro (humano y no humano), modo de existir - siempre que la vida así lo exija-” (2019, p. 177).
 
 ## [x] Genealogía crítica
 
