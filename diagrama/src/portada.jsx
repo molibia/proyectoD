@@ -224,7 +224,7 @@ export default function Portada({
             {/* al final de la descripción, el nudo abre la tarjeta del poema */}
             {abierta === "proyecto" && (
               <button type="button" className="nudo" aria-label="Navegar el naufragio" onClick={() => setAbierta("naufragio")}>
-                <img src="imagenes/nudo.svg" alt="" />
+                <img src="imagenes/nudo.svg" alt="" width="224" height="83" />
               </button>
             )}
           </article>
