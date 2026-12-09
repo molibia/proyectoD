@@ -714,3 +714,11 @@ River. [@river_wip]. (2026, 30 de septiembre). *HOW TO BE LUCKY. Luck refuses to
 Yo - Tú, Ricardo Basbaum (2004)
 
 Basbaum, R., & Carrilho, U. (2022, 8 de abril). Construirse a uno mismo en colectivo: Ricardo Basbaum en conversación con Ulisses Carrilho (J. Montoya, Trad.). LA ESCUELA___. [laescuela.art](https://laescuela.art/es/campus/library/conversaciones/construirse-uno-mismo-en-colectivo)
+
+## Interaction between radios and transmitters in the same FM signal.
+
+![Interaction between radios and transmitters in the same FM signal.](../imagenes/referentes/kika.png)
+
+Diagrama de interacción entre radios y transmisores en la misma señal fm, Kika Echeverría (2025).
+
+Cortesía de la autora.
