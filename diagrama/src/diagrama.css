@@ -478,3 +478,31 @@ button.burbuja:focus-visible {
   opacity: 0.2;
 }
 
+
+/* Nudo al final de la descripción: abre la tarjeta "navegar el naufragio". */
+.nudo {
+  display: block;
+  margin: 1.5rem auto 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.nudo img {
+  display: block;
+  width: min(14rem, 60vw);
+  height: auto;
+}
+
+.nudo:hover,
+.nudo:focus-visible {
+  transform: scale(1.06);
+  outline: none;
+}
+
+/* el poema: tarjeta angosta */
+.overlay-panel.overlay-naufragio {
+  width: min(34rem, 100%);
+}

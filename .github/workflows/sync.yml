@@ -45,6 +45,12 @@ jobs:
         shell: bash
         run: python3 scripts/sync_descripcion.py | tee descripcion.txt
 
+      - name: Actualizar poema del nudo (navegar-el-naufragio) desde su Doc
+        id: naufragio
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: python3 scripts/sync_naufragio.py | tee naufragio.txt
+
       - name: Actualizar metodología desde su Doc
         id: metodologia
         if: ${{ !cancelled() }}
@@ -69,7 +75,7 @@ jobs:
         id: commit
         if: ${{ !cancelled() }}
         run: |
-          git add -A contenido/descripcion.md contenido/marcoteorico.md contenido/metodologia.md imagenes/metodologia contenido/biblio.md contenido/referentes.md contenido/imagenes-pendientes.md imagenes/referentes contenido/ensayos-imagenes.json imagenes/ensayos
+          git add -A contenido/descripcion.md contenido/naufragio.md contenido/marcoteorico.md contenido/metodologia.md imagenes/metodologia contenido/biblio.md contenido/referentes.md contenido/imagenes-pendientes.md imagenes/referentes contenido/ensayos-imagenes.json imagenes/ensayos
           if git diff --cached --quiet; then
             echo "cambios=no" >> "$GITHUB_OUTPUT"
             exit 0
@@ -105,6 +111,10 @@ jobs:
             echo "## Descripción (${{ steps.descripcion.outcome }})"
             echo '```'
             cat descripcion.txt 2>/dev/null || echo "(el script falló, revisa su paso)"
+            echo '```'
+            echo "## Navegar el naufragio (${{ steps.naufragio.outcome }})"
+            echo '```'
+            cat naufragio.txt 2>/dev/null || echo "(el script falló, revisa su paso)"
             echo '```'
             echo "## Metodología (${{ steps.metodologia.outcome }})"
             echo '```'

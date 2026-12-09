@@ -116,10 +116,16 @@ function Zona({ s, zonas, elegida, onToque }) {
   );
 }
 
-export default function Portada({ archivo = "contenido/descripcion.md", about = "contenido/about.md", cel = false }) {
-  const [abierta, setAbierta] = useState(false); // false, "proyecto" o "about"
+export default function Portada({
+  archivo = "contenido/descripcion.md",
+  about = "contenido/about.md",
+  naufragio = "contenido/naufragio.md",
+  cel = false,
+}) {
+  const [abierta, setAbierta] = useState(false); // false, "proyecto", "about" o "naufragio"
   const [html, setHtml] = useState("");
   const [htmlAbout, setHtmlAbout] = useState("");
+  const [htmlNaufragio, setHtmlNaufragio] = useState("");
   const [elegida, setElegida] = useState(null); // zona elegida con el primer toque
   const alta = useMedia(ALTA) || cel;
   const tactil = useMedia(TACTIL) || cel;
@@ -142,6 +148,14 @@ export default function Portada({ archivo = "contenido/descripcion.md", about = 
       .then((t) => setHtmlAbout(marked.parse(t, { breaks: true })))
       .catch(() => setHtmlAbout(""));
   }, [about]);
+
+  // el poema del nudo (Doc "navegar-el-naufragio"): también con saltos simples
+  useEffect(() => {
+    fetch(naufragio)
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((t) => setHtmlNaufragio(marked.parse(t, { breaks: true })))
+      .catch(() => setHtmlNaufragio(""));
+  }, [naufragio]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -197,16 +211,22 @@ export default function Portada({ archivo = "contenido/descripcion.md", about = 
       {abierta && (
         <div className="overlay" onClick={() => setAbierta(false)}>
           <article
-            className={"overlay-panel" + (abierta === "about" ? " overlay-about" : " overlay-ancho")}
+            className={"overlay-panel" + (abierta === "proyecto" ? " overlay-ancho" : " overlay-" + abierta)}
             role="dialog"
             aria-modal="true"
-            aria-label={abierta === "about" ? "Acerca de" : "Proyecto"}
+            aria-label={{ proyecto: "Proyecto", about: "Acerca de", naufragio: "Navegar el naufragio" }[abierta]}
             onClick={(e) => e.stopPropagation()}
           >
             <button type="button" className="overlay-cerrar" aria-label="Cerrar" onClick={() => setAbierta(false)}>
               ×
             </button>
-            <div dangerouslySetInnerHTML={{ __html: abierta === "about" ? htmlAbout : html }} />
+            <div dangerouslySetInnerHTML={{ __html: { proyecto: html, about: htmlAbout, naufragio: htmlNaufragio }[abierta] }} />
+            {/* al final de la descripción, el nudo abre la tarjeta del poema */}
+            {abierta === "proyecto" && (
+              <button type="button" className="nudo" aria-label="Navegar el naufragio" onClick={() => setAbierta("naufragio")}>
+                <img src="imagenes/nudo.svg" alt="" />
+              </button>
+            )}
           </article>
         </div>
       )}
