@@ -722,3 +722,9 @@ Basbaum, R., & Carrilho, U. (2022, 8 de abril). Construirse a uno mismo en colec
 Diagrama de interacción entre radios y transmisores en la misma señal fm, Kika Echeverría (2025).
 
 Cortesía de la autora.
+
+## A.NORMO.GRAFO
+
+![A.NORMO.GRAFO](../imagenes/referentes/feraranguiz.jpg)
+
+A.NORMO.GRAFO, Fernanda Aránguiz (2019)
